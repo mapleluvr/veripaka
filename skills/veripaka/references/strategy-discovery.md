@@ -1,45 +1,55 @@
-# Choosing and developing a test method
+# 形成与调整体验路径
 
-Use this when a task needs a testing strategy, not just another execution of a known test. These are conditional questions, not a schema to fill in. If a suitable method already answers the goal, use it without inventing an exploration ritual.
+从软件用途、实际反馈和已有记录选择怎样继续。以下提示按需使用，已有路径适用时直接采用。
 
-## Choose the observation for the claim
+## 从用途进入软件
 
-Ask what would have to be true for the user's claim to hold, and what the available observations could actually distinguish. Learn missing object facts with a cheap, safe probe when needed. A build can support buildability, not behavior; structure can support semantics, not every property of a rendered image; a successful write response does not establish durable storage.
+了解软件帮助谁完成什么任务，以及当前委托关注什么。角色、入口、起始状态和可用数据会影响操作经历。可以先阅读相关说明，再走一段实际路径，根据反馈补充理解。
 
-Objects can have multiple relevant representations. Use the one that preserves the information the claim depends on, and combine independent observations when one is only a proxy. Do not quietly replace an unavailable observation with an easier, unrelated check.
+网页操作可以同时留下结构、截图和后续状态。结构帮助理解控件，截图显示界面呈现，输入和操作后的状态帮助认识行为。使用 CLI 时，可以阅读帮助，在独立目录执行命令，检查退出状态、终端输出和生成文件。选择能够提供当前所需信息的方式，必要时组合使用。
 
-## Prefer the smallest sufficient trustworthy tool
+尚无明确判断依据时，先记录状态与经过。后续可以比较不同经历、调查某种现象或检验明确要求，也可以把记录留给之后的活动。
 
-Before building a checker or decoder, inspect the available project tests, libraries and tools and exercise the relevant capability. Existing, verified components usually reduce both implementation work and the new correctness claims you would otherwise have to establish.
+## 使用工具取得所需反馈
 
-Implement missing glue rather than a new general-purpose engine. If an existing tool is insufficient, explain the observed limitation and keep the replacement's support range narrow. Portability or zero dependencies can matter, but they are not automatic reasons to rebuild working infrastructure for a bounded task. Tool count, code volume and impressive coverage lists are not evidence of useful agency.
+查看会话中的工具、项目已有测试和相关库，阅读说明并实际调用。已有组件通常可以减少准备和接入工作。缺少连接时，补齐当前操作需要的部分，使动作、反馈和记录能够对应。
 
-## Establish the judgment, not just the measurement
+一次调用失败时，保留错误，检查访问、输入、传输和接口用法，再重试同一路径。访问或图像调用连续失败时，多次重试，并直接读取实际文件，分辨错误发生在哪里，再判断能否使用该能力。工具和模型的能力判断需要实际探测。
 
-Find an authorized expectation: a requirement, accepted reference, domain law, independent implementation or suitably defined statistical target. The current object's output is not automatically its own expected answer.
+某种方式取得的信息有限时，明确这一范围。例如，DOM 可以说明页面结构与元素状态；需要了解实际呈现时，还要取得截图或其他相关观察。使用能补充所需信息的工具，尚不能取得的部分留在记录中。
 
-Distinguish what is measured from what it proves. For example, comparing decoded samples can answer a restricted image-equality question, not whether the entire product looks right. Display transforms, timing or environment differences may make that restricted comparison inappropriate. If the required oracle is unavailable, preserve the gap rather than invent a favorable threshold.
+只有工具限制确实妨碍活动时，再考虑补充工具或编写脚本。说明它支持哪些条件，并在实际调用中检查效果。重试可能重复写入、提交等操作时，先确认上次效果。
 
-## Make validity failures change the outcome
+## 根据反馈继续或调整
 
-Identify prerequisites for interpreting the measurement: valid input, successful acquisition, correct subject, supported representation and usable reference. If one fails, an otherwise convenient comparison must not produce a positive claim it no longer supports.
+操作反馈可以帮助决定停留、等待、改变输入、重复步骤或换一种方式观察。保留影响这些选择的状态与条件，让后续参与者能够理解路径为何改变。
 
-An independent checker that cannot decode or disagrees with the result is not merely decorative logging. Decide whether it invalidates this conclusion or narrows its scope, and make the actual result reflect that decision. Warning text beside an unconditional PASS is not fail-closed behavior.
+例如，保存后从当前进程读到设置，可以了解当前状态；若想了解重启后的行为，可以关闭服务，重新启动后再读取。当前进程的缓存与重新启动后的文件读取，能够提供不同信息。结合软件用途与委托选择需要经历的部分。
 
-## Challenge the method before preserving it
+理解等待、动画或消息先后关系时，可能需要一段截图或事件序列。输出具有随机性时，可以多次运行并记录输入与条件。改变输入、插入事件或中断操作会影响后续经历，记录这些变化，便于比较。
 
-Try a valid normal case, a relevant changed behavior and, where important, a misleading proxy or an invalid/inapplicable input. Prefer checks with independent expectations; a generator and checker that share the same bug can make their own self-tests look convincing.
+## 比较对应的经历
 
-A useful method should discriminate rather than pass everything or reject everything. Check that harmless representational changes do not create false alarms and that a relevant change cannot hide outside a hard-coded sample region. Keep calibration results separate from later evaluation. Once a result shapes the method or this guidance, it is no longer untouched holdout evidence.
+初始状态、操作后的输出和先前版本的记录都可以用于比较。先确定哪些步骤或状态相互对应，再选择需要比较的区域、数据和计算方式。保留前后材料以及比较条件。
 
-## Adjust or stop deliberately
+例如，旧版本保存后弹窗，新版本在按钮内显示反馈，截图比较可以显示这一局部变化。Agent 或人结合本次开发意图解释它；原截图提供比较起点，是否保留新行为则由具体用途决定。
 
-Use observations to choose the next action, not to justify a preselected tool. A state may require an independent reader or a lifecycle boundary; a temporal property may require a sequence rather than a snapshot; a statistical claim may require a distribution rather than one sample. These are prompts to investigate applicability, not compulsory recipes.
+比较工具本身也需要检查。可以对已知区域作受控修改，观察工具是否显示变化；保留无变化的样例，检查尺寸处理、遮罩或解码是否引入了其他差异。必要时用独立组件或小例子交叉核对。
 
-Stop when the question has a sufficient supported answer, when more exploration would not change the decision, or when a necessary premise/permission cannot be obtained. Distinguish “this method does not apply” from “I cannot currently determine the answer.” Do not retry behavioral failures until one run looks good.
+无法完成比较时，说明是缺少材料、步骤无法对应，还是工具出错，保存已取得的内容。这样的记录使后来者能继续处理，而不会把空结果误读为没有变化。
 
-## Preserve only useful knowledge
+## 在需要时检验明确要求
 
-Keep a short account of the goal, observed facts, chosen method and reason, required conditions, relevant material and remaining gaps. A reusable Recipe should retain why its observations and interventions matter, which parts can be adjusted, and when not to use it—not just the successful command sequence.
+某段活动要回答明确要求时，查阅需求、领域规则、独立实现或适合的参考，确定怎样的观察能够支持判断。例如，旧版输出可以用于比较，判断计算是否正确则还需要相应的计算依据。
 
-If the result is still exploratory or the checks fail calibration, retain it as a candidate with its failure, not as a qualified method. Do not create a Recipe solely to increase the library's size.
+检查方法时，可以观察正常对象，改变它应当检出的行为，再检查方法能否区分这些情形。也要考虑间接信息是否足够：写入响应成功未必说明数据已落盘，日志打印 PASS 也未必表示检查实际执行。
+
+生成器与检查器可能共享同一错误，必要时引入独立依据。用于修改方法的样例作为校准记录保存；检验修改后的方法时，使用未参与该次调整的材料。与这种方法检验有关的结果，和普通操作记录各自保留其用途。
+
+## 留下继续操作所需的内容
+
+用短记录保留用途、起始条件、实际步骤、关键文件、理解的变化，以及还可以继续做什么。将值得复用的方法写清：何时考虑、想了解什么、怎样操作和观察、为什么这样做，以及限制，引用相应经历。
+
+结合委托范围、已经取得的内容和操作条件决定何时结束。任务局部完成、需要人的决定或暂时无法继续时，说明停止原因，并留下材料位置和恢复所需条件。
+
+下一会话应能找到记录、取得参照，并知道哪些准备需要重做。按后续使用价值、隐私和维护成本决定保留粒度，记录操作依据与必要解释即可。

@@ -7,6 +7,7 @@ import { apply } from '../planning/index.js';
 import { cancel, run } from '../execution/index.js';
 import { collect, finalize, verdictExitCode } from '../evidence/index.js';
 import { safePath, VError } from '../files.js';
+import { automationCommand, automationHelp } from './automation.js';
 
 async function main(): Promise<void> {
   let command = 'unknown';
@@ -14,6 +15,7 @@ async function main(): Promise<void> {
     const { values, positionals } = parseArgs({ allowPositionals: true, options: {
       project: { type: 'string' }, input: { type: 'string' }, json: { type: 'boolean' },
       help: { type: 'boolean', short: 'h' }, 'capture-only': { type: 'boolean' },
+      output: { type: 'string' }, reference: { type: 'string' }, method: { type: 'string' }, ids: { type: 'string' }, reason: { type: 'string' },
     } });
     const root = await realpath(values.project ?? process.cwd());
     const [verb, sub, id] = positionals;
@@ -26,7 +28,10 @@ async function main(): Promise<void> {
     };
     if (values['capture-only'] && (verb !== 'run' || sub === 'finalize' || sub === 'collect' || sub === 'cancel')) throw new VError('INVALID_OPTION', '--capture-only applies only to run <id>');
     if (values.help || !verb || verb === 'help') {
-      data = { commands: ['init', 'recipe new <id>', 'recipe list', 'recipe show <id>', 'recipe lint [id]', 'find <query>', 'apply <recipe-or-profile> --input <file>', 'run <run-id>', 'run <run-id> --capture-only', 'run cancel <run-id>', 'run collect <run-id> --input <file>', 'run finalize <run-id>'], supported: 'Node 24; local checkout; command; verification; executable node:test top-level checks', nextAction: 'Read the project verification README before selecting methods.' };
+      data = { commands: [...automationHelp, 'init', 'recipe new <id>', 'recipe list', 'recipe show <id>', 'recipe lint [id]', 'find <query>', 'apply <recipe-or-profile> --input <file>', 'run <run-id>', 'run <run-id> --capture-only', 'run cancel <run-id>', 'run collect <run-id> --input <file>', 'run finalize <run-id>'], supported: 'Node 24; ordinary ESM flows, recorded observations and independent comparisons; scoped node:test verification', nextAction: 'Read the project context and flow instructions before executing software operations.' };
+    } else if (['flow', 'activity', 'reference', 'compare'].includes(verb)) {
+      const response = await automationCommand(root, positionals, values);
+      data = response.data; code = response.code;
     } else if (verb === 'init' && positionals.length === 1) data = await init(root);
     else if (verb === 'find') data = await find(root, positionals.slice(1).join(' '));
     else if (verb === 'recipe') {
@@ -54,7 +59,7 @@ async function main(): Promise<void> {
         const result = await run(root, requireValue(sub, 'run id'), values['capture-only']);
         data = result; code = 'verdict' in result ? verdictExitCode(result) : 3;
       } else throw new VError('INVALID_COMMAND', 'Use run <id>, run cancel <id>, run collect <id>, or run finalize <id>');
-    } else throw new VError('UNSUPPORTED_COMMAND', `${positionals.join(' ')} is not supported in S1`);
+    } else throw new VError('UNSUPPORTED_COMMAND', `${positionals.join(' ')} is not supported`);
     process.stdout.write(`${JSON.stringify({ schema: 'veripaka.cli/v0', ok: code === 0, command, data })}\n`);
     process.exitCode = code;
   } catch (error) {

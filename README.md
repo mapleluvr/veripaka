@@ -1,254 +1,148 @@
+# veripaka
+
 ![veripaka](assets/logo/veripaka-title.png)
 
-<div align="center">
+aka pi rev(iew)
 
-*a.k.a. pi rev(iew)*
+![version: 0.1.0-alpha.1](https://img.shields.io/badge/version-0.1.0--alpha.1-6891dc)
+![Node.js 24](https://img.shields.io/badge/Node.js-24-c9e3f9?logo=nodedotjs&logoColor=6891dc)
+![Pi Skill](https://img.shields.io/badge/Pi-Skill-6891dc)
 
-<img src="https://img.shields.io/badge/version-0.1.0--alpha.1-6891dc" alt="version: 0.1.0-alpha.1">
-<img src="https://img.shields.io/badge/Node.js-24-c9e3f9?logo=nodedotjs&logoColor=6891dc" alt="Node.js 24">
-<img src="https://img.shields.io/badge/Pi-Skill-6891dc" alt="Pi Skill">
-<img src="https://img.shields.io/badge/status-experimental-c9e3f9" alt="experimental">
+[快速开始](#快速开始) ｜ [在 Pi 中使用](#在-pi-中使用) ｜ [示例](examples/README.md) ｜ [文档](docs/README.md) ｜ [建设路线](docs/IMPLEMENTATION_PHASES.md)
 
-<br>
-<br>
+Veripaka 帮助 Agent 实际使用软件，并将值得重复的操作和观察保存为白盒自动化脚本。
 
-<a href="#快速开始">快速开始</a> ｜
-<a href="#在-pi-中使用">在 Pi 中使用</a> ｜
-<a href="docs/README.md">文档</a> ｜
-<a href="docs/IMPLEMENTATION_PHASES.md">路线图</a> ｜
-<a href="docs/implementation/S1_EVIDENCE_CHECKPOINT.md">实测记录</a>
+Agent 从软件用途和当前委托出发，形成体验路径，选择工具，实际操作并根据反馈调整。Skill 帮助作出这些选择，core 和 CLI 支持编写与执行普通脚本、保存文件、选择独立参照、重新比较和导出结果。稳定步骤以后直接运行，Agent 关注变化和需要判断的部分，减少反复安排操作、组织比较与整理过程的劳动。
 
-</div>
+computer-use 操作桌面、CDP 控制浏览器、使用 CLI 或 SDK、向服务发出请求，以及运行 `npm test`，都是接触软件的方式。选择取决于软件用途、活动情境和实际可用的工具。
 
----
+## 从一段体验开始
 
-**veripaka** 是一个以 Pi Coding Agent 为开发条件的实验性测试工具包。它尝试探索以下问题的解决方案：
-1. 如何让 '软件体验' 成为对 Agent 而言，心智上显然必要的测试目标
-2. 如何自动化构造测试方法，或者采用 Human-in-the-Loop 形式构造出符合需要的 '软件体验' 测试
-3. 如何高效复用、持久化已创建的 '软件体验' 测试方案？
+以设置界面为例，Agent 可以打开页面，保存初始界面，修改主题，点击保存，离开后再进入。在相关操作后取得截图和状态；反馈也可能促使它停留、重试或换一种方式观察。
 
-Agents 编写代码的速度足够快，TDD 成为了多数模型的默认行为，然后呢？
-要编写、执行一份 '好的测试' 进一步提高了 SWE 的心智负担，模型工作得再快、one-shot的结果再好，不能充分地意识到缺漏，就不得不由人来介入、干预工作过程。
-或许你已经有一些项目中的经验，认为某些方式能缓解这个问题。然而这些方案没能持久化、体系化，为每个新项目或者新阶段编写测试/验证方式就成了新的工作量。
-倘若再换一个会话，同一套测试思路可能又得从头解释。
+代码变更后，再经过相关路径，与先前记录比较。假设旧版本用弹窗显示保存结果，新版本改用按钮内反馈，局部差异就把这一变化暴露出来。
 
-我想说，它本可以省去。
+自动比较显示哪里发生了变化，Agent 或人结合开发意图理解它。原来的截图提供比较起点；新行为可能符合意图，可能值得继续观察，也可能比原描述更合适。
 
-veripaka 希望让 Agent 承担更多这类判断，并把学到的方法留在项目里。如果你想要一些有启发性的'测试用基础设施'，请看[]
+操作、反馈、状态和差异都可以帮助后来者理解软件。活动可以产生判断、测试或 Recipe，也可以留下尚待讨论的观察、中断和继续操作的线索。
 
-> [!IMPORTANT]
-> 当前为 **alpha**. 请从本地源码体验，不要使用 `npm install veripaka`。
+## 一起工作的几部分
 
-## ✨ veripaka 的思路
+- **启发与路径**：从委托和软件用途出发，选择怎样进入、操作和观察，并根据实际经历调整。
+- **工具与操作**：连接实际软件，完成点击、输入、命令或请求等操作，取得相应反馈。
+- **参照与比较**：保存可再次取得的状态或过程，比较变化，保留比较条件和材料。
+- **自动化与协作**：准备、操作、采集、重放、比较和判断可以采用不同程度的自动化，也可以由人与 Agent 共同参与。
+- **过程与复用**：留下可回看、可接续的经历，将值得复用的部分整理为带条件和理由的方法。
 
-### 如何获悉和如何测试一样重要
-
-测试方式完全取决于你要回答的问题。
-
-| 想知道什么 | 容易误判的检查 | 更贴近目标的观察 |
-| --- | --- | --- |
-| 按钮是否真的看得见？ | DOM 中存在，甚至可以点击 | 检查实际渲染，确认没有遮挡或裁切 |
-| 设置是否真的保存了？ | 写入返回成功，随后从缓存读回 | 跨过临时状态边界，重启服务或使用独立读取路径 |
-| 数值结果是否可信？ | 程序运行结束，没有异常 | 已知小例子、独立实现或领域性质的交叉验证 |
-
-已有方法足够时直接复用；不够才通过**探索**建立观察方式、判据和反例。
-
-### 策略以及清晰的应用条件
-
-一个 **Recipe** 是项目拥有的测试方法：它记录测试目的、适用条件、操作入口、预期行为、证据要求，以及清理方式和可能造成假通过的陷阱。
-
-“重启服务”只是一条操作；说明要消除哪一层临时状态、为什么重启后的读取才有意义，才是另一个会话能够理解和调整的策略。
-
-### 结论只覆盖真正检查过的范围
-
-执行基础负责冻结范围、运行检查、收集证据，并保留没有回答的问题。相关性判断仍然重要：**即使完整记录了一次无关测试，也不能证明你的目标已经达成。**
-
-## 🧩 当前功能
-
-1. **项目内方法库**：以 Markdown + YAML frontmatter 保存 Recipe，支持创建、检索、查看和静态检查。
-2. **组合与复用**：通过 Profile 组合已有方法，将用户问题映射到明确的检查主张（claims）。
-3. **冻结执行计划**：`apply` 固定声明的源码、方法、输入与检查范围；内容变化后需要重新规划。
-4. **受管测试证据**：调用现有 `node:test`，将本次原生测试事件关联到声明的测试文件和顶层测试名，而不是从日志里搜索 `PASS`。
-5. **保留未覆盖目标**：分别输出范围内结论、逐项检查和未回答的问题，不把局部通过包装成整体正确。
-6. **生命周期管理**：同项目执行互斥、超时处理、协作取消，以及结果复用时的完整性检查。
-7. **Pi Skill 入口**：提供方法选择与复用指导，使用包内相对 launcher，无需全局安装 veripaka CLI。探索指导本身仍属实验性能力。
+Veripaka 使用 Pi 的会话、模型和工具权限，沿用项目已有工具与测试框架。开放观察、状态比较和明确验证可以根据活动需要共同使用。
 
 ## 快速开始
 
-### 1. 准备环境
+### 准备环境
 
-- **Node.js 24.x** 与 npm，版本范围以 [`package.json`](package.json) 为准。
-- 已有本仓库的本地源码。
-- 仅在使用 Agent 工作流时需要 Pi 和你自己的模型配置；运行 CLI 示例不需要模型服务。
+从[公开仓库](https://github.com/mapleluvr/veripaka)克隆构建，需要 Node.js 24.x 与 npm，版本范围见 [package.json](package.json)：
 
-Windows 是目前完成实测的平台；其他平台尚未完成资格验证。
-
-在仓库根目录执行：
-
-```bash
+```sh
+git clone https://github.com/mapleluvr/veripaka.git
+cd veripaka
 npm ci
 npm run build
 ```
 
-### 2. 查看示例方法
+构建后可直接加载 Skill，或将 `npm pack` 生成的包安装到目标项目；步骤见[开发与运行说明](docs/development.md#本地打包与-pi-安装)。
 
-仓库自带一个[设置服务示例](examples/backend)，包含真实 HTTP 请求和文件持久化测试，以及两条 `trial` Recipe：
+### 在 Pi 中使用
 
-| Recipe | 验证的问题 |
-| --- | --- |
-| [`api-contract`](examples/backend/docs/verification/recipes/api-contract/RECIPE.md) | 不支持的主题值是否被拒绝，并且不改变原状态？ |
-| [`settings-persistence`](examples/backend/docs/verification/recipes/settings-persistence/RECIPE.md) | 成功写入的设置是否能在服务重启后读回？ |
+在目标项目目录启动 Pi，显式加载 Skill。将路径替换为实际仓库位置：
 
-先读[示例验证入口](examples/backend/docs/verification/README.md)，再从仓库根目录执行：
-
-```bash
-node dist/src/cli/main.js --project examples/backend recipe lint --json
-node dist/src/cli/main.js --project examples/backend find settings --json
-node dist/src/cli/main.js --project examples/backend recipe show settings-persistence --json
+```sh
+pi --skill /absolute/path/to/veripaka/skills/veripaka/SKILL.md
 ```
 
-`recipe lint` 只检查静态结构与引用，不验证产品行为，也不认证方法质量。
+Windows 路径可以写成 `D:/Projects/veripaka/skills/veripaka/SKILL.md`；含空格时加引号。
 
-### 3. 生成计划并运行
+进入会话后：
 
-```bash
+```text
+/skill:veripaka 体验这个项目的设置功能。从实际入口展开路径，使用可用的操作和观察工具，留下过程，并与适当的参照比较。先描述实际经历和差异，再结合开发意图解释。
+```
+
+Skill 按需加载[路径与观察指导](skills/veripaka/references/strategy-discovery.md)。浏览器、桌面等能力由会话可用的工具提供；按工具自身的说明连接和使用。日常体验保留所需工具和扩展，`--no-extensions` 用于需要隔离扩展的测试场景。
+
+`--skill` 使 Skill 可用，`/skill:veripaka` 显式展开正文。操作授权来自任务与宿主，方法文件和参考材料不会自行授予权限。
+
+### 将重复流程写成脚本
+
+Agent 用普通 JavaScript 将值得重复的操作保存为白盒脚本。`defineFlow` 声明入口，`flow run` 执行；`veripaka/core` 关联步骤、输出、参照和比较结果。已有工具和测试继续承担具体工作，循环与分支留在源码中。
+
+```sh
+node dist/src/cli/main.js flow new docs/verification/flows/example
+```
+
+生成的脚本只保存输入。补入真实操作后，使用 `flow run <file.mjs>`，检查采集，再以 `reference create` 选择参照；后续运行使用 `compare` 比较，`activity inspect/export` 检查或选定导出。
+
+[HTTP 设置流程](examples/backend/automation/README.md)与[浏览器截图流程](examples/browser/README.md)展示两种实际用法。采集和比较可以分别运行；比较旧截图不再启动浏览器，差异结合开发意图解释。API、命令及文件约定见[自动化开发说明](docs/automation.md)。
+
+### 走一条明确断言的路径
+
+已有明确要求时，可以使用项目 Recipe 和 CLI。仓库的[设置服务示例](examples/backend/docs/verification/README.md)通过真实 HTTP 请求和私有文件存储，检查非法主题拒绝及跨服务重启的持久化。
+
+从仓库根目录执行：
+
+```sh
+node dist/src/cli/main.js --project examples/backend recipe lint --json
+node dist/src/cli/main.js --project examples/backend find settings --json
 node dist/src/cli/main.js --project examples/backend apply backend --input verification-input.json --json
 ```
 
-这一步**只准备计划，不执行测试**。从返回 JSON 的 `data.runId` 取得运行 ID，将下面的 `RUN_ID` 替换为实际值：
+`apply` 只准备冻结计划。从 JSON 的 `data.runId` 取得运行 ID，替换下面的 `RUN_ID`：
 
-```bash
+```sh
 node dist/src/cli/main.js --project examples/backend run RUN_ID --json
 ```
 
-`--input` 相对于 `--project` 指定的目录解析，因此使用的是示例中已有的 [`verification-input.json`](examples/backend/verification-input.json)，不需要自行创建。
+`--input` 相对于项目目录解析，示例输入已在项目中。测试拥有自己的回环端口和临时数据目录，运行材料保存在 `examples/backend/.veripaka/runs/<run-id>/`。
 
-正常运行会启动测试拥有的本地服务，使用动态回环端口和私有临时数据目录，随后自动收集证据并完成判定。运行材料保存在 `examples/backend/.veripaka/runs/<run-id>/`。
+读取逐项结果、结论范围和未覆盖目标，而不只看退出码。示例保留“跨设备同步”未覆盖；一次通过不会自动使两条 `trial` Recipe 晋级。CLI 协议、编写方法及取消恢复见[开发与运行说明](docs/development.md)。
 
-### 4. 阅读结果，而不只看退出码
+## 留下过程与方法
 
-示例的正常结果应包含：
+项目的 `docs/verification/` 保存可审阅、可版本管理的方法与参照，`.veripaka/` 保存本地活动和运行材料。活动记录关联对象、操作、观察、比较与相关文件，便于另一个会话理解和继续。
 
-- `data.verdict` 为 `scoped-pass`，`data.verdictBasis` 为 `executable`；
-- `data.checks` 中两项声明的检查通过；
-- `data.goals` 中仍保留“跨设备同步”未覆盖的原因；
-- Recipe 仍为 `trial`，不会因为本次通过就自动晋级为 `reusable`。
+Recipe 保存值得复用的路径或方法，说明何时考虑、想了解什么、怎样操作和观察、为什么有用，以及限制。已有项目测试可以直接使用；过程记录也可以供后续比较和继续操作。
 
-CLI 的 stdout 是 JSON，包含 `schema`、`ok`、`command`，以及 `data` 或 `error`。
+明确验证有自己的要求：冻结检查范围，关联本次执行与实际对象，按判据形成局部结论。截图和观察可以作为过程材料保留，但不能仅凭文件存在就证明某项断言通过。参照、差异和判断保持各自的含义。
 
-| 退出码 | 含义 |
-| --- | --- |
-| `0` | 管理操作完成，或验证在声明范围内通过；**不是所有用户目标都通过** |
-| `1` | 必需检查出现有效的断言失败 |
-| `2` | 输入、配置或命令使用不合法 |
-| `3` | 无法完成判定、能力不支持，或返回了取消请求 / 仅采集等非最终状态 |
-
-## 在 Pi 中使用
-
-完成构建后，可以在目标项目目录显式加载源码中的 Skill。将路径替换为你自己的仓库位置：
-
-```bash
-pi --no-extensions --skill /absolute/path/to/veripaka/skills/veripaka/SKILL.md
-```
-
-Windows 路径也可以写成 `D:/Projects/veripaka/skills/veripaka/SKILL.md`；路径含空格时请加引号。
-
-进入 Pi 后，使用显式 Skill 命令。例如，在 `examples/backend` 目录启动会话后：
+## 仓库布局
 
 ```text
-/skill:veripaka 检查设置 API 是否拒绝非法主题，以及设置是否能在服务重启后保留。优先复用项目现有方法，保留未覆盖目标，不修改源码、断言或证据来让结果通过。
+src/core/           自动化 SDK，公开为 veripaka/core
+src/cli/            CLI 入口；其他 src/ 子目录保留方法库与冻结验证
+skills/             Pi Skill、随包参考和相对 launcher
+examples/           HTTP 与浏览器流程、设置服务及明确断言示例
+tests/              core、CLI、生命周期和实际示例回归
+scripts/            安装烟测、证据检查与模型试用脚本
+docs/               使用、设计、建设路线、提案与实施记录
+assets/logo/        仓库图形资源
 ```
 
-探索新方法时，也可以描述具体目标：
+先从[示例索引](examples/README.md)选择一条流程；维护和验收入口见[脚本说明](scripts/README.md)。`docs/proposals/` 与 `docs/implementation/` 保留取舍及实测，`.claudes_proposal/` 只保留旧提案，现行使用入口在本文和文档索引。
 
-```text
-/skill:veripaka 帮我判断这个项目的设置保存功能该怎么测。先检查真实入口和状态边界；已有方法不够时再做小范围探查，给出可执行候选及其适用条件和局限。
-```
+`node_modules/`、`dist/`、`.temp/` 和本地 `.veripaka/` 输出由 `.gitignore` 排除，备份和实验记录保留在本机。需要版本管理的方法、脚本和选定参照放在项目方法目录；分享前检查其内容。仓库保留历史 evidence 的原始字节，npm 包排除这些档案，并仅携带 README 使用的标题图。
 
-> [!NOTE]
-> `--skill` 让 Skill 可用，不保证模型主动读取正文；`/skill:veripaka` 会显式展开正文。探索候选可以先是脚本或观察记录，但这不会为 CLI 增加尚未支持的执行模式，也不代表候选已经通过方法质量验证。
+## 设计、建设与参与
 
-本包声明的是 Skill 与相对 launcher，**没有 Pi extension**。本地 tarball 安装、冷会话复测及仓库专用 E2E 模型约定见[开发与运行说明](docs/development.md)。
+[设计](docs/VERIPAKA_DESIGN.md)描述设施怎样协作，[建设路线](docs/IMPLEMENTATION_PHASES.md)组织实施与检验，[实施记录](docs/README.md#实施记录与历史)保存具体条件下的运行事实。
 
-## 编写自己的 Recipe
+欢迎带来真实软件、体验路径、过程材料、比较方式和复用经历。正常变化、未决现象、中断与失败都有用途。讨论时尽量保留操作条件和相关材料，让他人可以接着工作。
 
-先读目标项目的 `docs/verification/README.md`。如果尚未初始化，可从 veripaka 仓库目录运行：
-
-```bash
-node dist/src/cli/main.js --project /absolute/path/to/your-project init --json
-node dist/src/cli/main.js --project /absolute/path/to/your-project recipe new settings-check --json
-```
-
-这会生成不覆盖已有文件的脚手架，**不是一份已经可运行的测试**。还需要：
-
-1. 在 `project.yaml` 声明本地对象、源码范围和显式启用的 Node-test command。
-2. 在 Recipe 中写明适用条件、必需主张、预期行为、依据和稳定的测试文件 / 顶层测试名。
-3. 补充操作、清理、假通过陷阱及不覆盖的范围。
-4. 建立问题到主张的输入映射，完成静态检查，再对正常对象和相关故障对象分别验证。
-
-默认目录布局：
-
-```text
-your-project/
-├── docs/verification/
-│   ├── README.md                 # 方法入口
-│   ├── project.yaml              # 对象与命令绑定
-│   ├── profiles/                 # 可选的方法组合
-│   └── recipes/
-│       └── settings-check/
-│           └── RECIPE.md         # 元数据 + 方法正文
-├── verification-input.json       # 用户问题 → 检查主张
-└── .veripaka/
-    └── runs/                     # 本地运行材料，不提交到版本库
-```
-
-方法留在可审阅、可版本管理的项目文件里；高频运行材料留在被忽略的 `.veripaka` 目录。需要更换方法库位置时，可使用 `.veripaka/config.json` 的 `corpusRoot`。
-
-## 支持范围
-
-| 项目 | 当前状态 |
-| --- | --- |
-| 本地 checkout + 显式启用的单个 Node-test command | 支持 |
-| 唯一命名的顶层 `node:test` 检查 | 支持 |
-| 两条后端试验方法与 `backend` Profile | 随示例提供 |
-| 嵌套测试 / suite、任意 shell binding | 不支持 |
-| 远程部署对象、guided 视觉执行、investigation 完成协议 | 尚未交付 |
-| 通用自主方法发现、跨项目迁移、降低人工成本 | 开发与评估目标，不是已验证结论 |
-
-> [!WARNING]
-> veripaka 不是 OS 沙箱，也不能防御拥有相同系统权限的恶意写入者。源码范围是显式声明，不是自动依赖分析；日志、截图、文件存在或 Agent 的解释本身不能升级为可执行验证证据。
-
-源码、Recipe、输入或配置改变后，应重新 `apply`，不要手改冻结计划或结果。取消运行请使用 `run cancel <run-id>`，并等待原运行者的终态；取消请求被接收不等于清理完成。强杀进程、抢占锁或恢复异常运行前，请阅读[取消与恢复说明](docs/development.md#取消与恢复)。
-
-## 🗺️ 路线图
-
-- **S1 · 执行与复用基础**：已在声明环境内完成验收，保留[实测记录及边界](docs/implementation/S1_EVIDENCE_CHECKPOINT.md)。
-- **S2 · 真实对象上的方法探索**：已开始首轮能力与方法校准，见[推进记录](docs/implementation/S2_START_CHECKPOINT.md)；尚未验收。
-- **S3 · 条件化迁移与方法改进**：规划中。
-- **S4 · 探索和复用的价值评估**：规划中；是否节省人工和总成本需要对照实验回答。
-
-完整规格见[当前设计](docs/VERIPAKA_DESIGN.md)与[实现阶段](docs/IMPLEMENTATION_PHASES.md)。设计目标、实验候选与已交付能力始终分开表述。
-
-## 🤝 参与开发
-
-欢迎带来真实项目、难例、会假通过的方法，以及能够独立复跑的失败记录。相比一份“全部通过”的摘要，我们更需要知道：对象是什么、目标是什么、实际观察到了什么，以及现有方法为什么没能回答问题。
-
-```bash
-npm ci
+```sh
 npm run typecheck
 npm test
 ```
 
-修改执行或判定行为时，请同时提供回归测试。安装是否可用，需要在独立消费项目中验证真实 tarball，不能只凭源码目录运行成功。更多流程见[开发与运行说明](docs/development.md)。
-
-文档总入口：[docs/README.md](docs/README.md)。
+修改执行、采集、比较或判定行为时，补充对应回归，并在独立项目中检查实际安装包与 Skill。文档总入口见 [docs/README.md](docs/README.md)。
 
 ---
 
-<div align="center">
-
-**理解系统，找到有用的方法，把学到的留下来。**
-
-*Understand the system. Develop a useful method. Keep what you learn.*
-
-</div>
+实际体验，留下过程，让变化显现。

@@ -1,36 +1,52 @@
 ---
 name: veripaka
-description: Explore how a real object should be tested, choose observations and criteria, develop or reuse project-local recipes, and apply them with scoped evidence.
+description: 用于开展软件体验并将值得重复的流程写成白盒自动化脚本。帮助 Agent 形成体验路径、使用工具实际操作、保存独立参照、重复运行和比较变化，并留下可供后续理解与使用的记录。
 ---
 
 # Veripaka
 
-Use the package-local launcher: `node <this-skill-directory>/../_shared/run-veripaka.mjs <arguments>`. Resolve it relative to this installed SKILL.md, not the current project directory and not a global binary. Pass `--project <absolute-project-directory>` if needed. Commands return JSON; read it rather than parsing log colors.
+像使用者或消费者一样使用软件，观察操作过程中的反馈和结果。从委托与软件用途安排体验路径，根据实际经历继续或调整，并留下相关记录。浏览器、桌面、命令行、API、SDK 和测试框架都可以提供入口，采用适合当前工作的操作方式与自动化程度。
 
-## Explore or choose a method
+## 从用途和入口开始
 
-When asked to work out how to test something, or when existing methods are insufficient, read [strategy-discovery.md](references/strategy-discovery.md) before engineering a new checker. It provides conditional guidance, not a mandatory checklist or a promise of automatic discovery.
+了解软件服务于什么任务、当前关注什么，以及允许操作的范围。阅读项目已有的说明和体验记录，选择一段能够实际进行的操作。已有路径适用时直接采用；需要构思或调整时，按需阅读[路径与观察指导](references/strategy-discovery.md)。
 
-Start with the user's goal, the actual object and the available observation/control tools. Look for a sufficient existing method first; otherwise use bounded probes to learn what to observe and how to judge it. Choose the smallest trustworthy method that answers the question. Produce and exercise a candidate rather than only recommending steps, but preserve questions you cannot answer safely.
+委托可以只是“体验一下设置功能”。找到实际入口，了解进入时的状态，开始操作，用软件的反馈发展路径。例如修改设置、保存、离开再进入，观察各步的界面和状态。已有信息足够时继续，缺少会改变行动的必要信息时再针对性澄清。
 
-A candidate may begin as a script or observation record outside the CLI. Label that provenance honestly. Only turn it into a Recipe when its checks, applicability and required evidence are clear. Exploratory work does not bypass the current CLI's unsupported modes or authorize edits to the subject, reference, commands or frozen plans.
+稳定的步骤可以交给脚本执行，需要现场判断的部分由 Agent 或人参与。记录实际走过的步骤，以及影响后续安排的发现和调整理由。
 
-## Apply an existing method
+## 将值得重复的流程自动化
 
-1. Read the project's `docs/verification/README.md` (or its explicit corpusRoot in `.veripaka/config.json`). Run `find <task words> --json`, then `recipe show <id> --json` only for relevant methods.
-2. Read the project's question-to-claim input file. Choose methods that answer the actual question. Keep uncovered questions; typecheck/build is not a substitute for a behavior claim.
-3. Run `apply <recipe-or-profile> --input <project-relative-input-file> --json`. It only prepares a frozen plan. If a prerequisite is missing, report that gap rather than enabling arbitrary commands.
-4. Run `run <runId> --json`. Command execution automatically captures and finalizes. If a tool wrapper truncates output, inspect the indicated local result file; do not guess its contents.
-5. Report `kind`, `verdict`, `verdictBasis`, individual failed/inconclusive checks and uncovered goals. Exit 0 alone does not mean the user's whole task passed. State the subject scope.
+一段操作和观察值得再次使用时，先阅读[自动化脚本指南](references/automation.md)，将流程保存为普通可审阅源码。脚本直接调用现有工具，使用 `veripaka/core` 关联步骤、文件、参照和比较结果。保留适用条件、依赖、输入与副作用，让以后能够直接执行稳定部分，减少重新编排的工作。
 
-To stop an active command, use `run cancel <runId> --json`. Exit 3 with `cancellation-requested` is only an acknowledgement; wait for the original run's terminal result and inspect cleanup. Do not force-kill the CLI or remove its lock to manufacture completion.
+可以用 `flow new` 创建起点，补入实际操作后以 `flow run` 执行；原有 probe 或 test script 也可以逐步采用记录接口。先检查实际采集，再显式选择参照。代码变化后重复运行，比较可以另起进程读取已有材料。调整流程或参照时保留来路，检查原来适用的条件。
 
-Source, tests, methods or inputs changed? Apply a new plan. Never edit plan/result JSON, fabricate invocation IDs, import a hand-written PASS as execution evidence, or silently change a required check.
+## 使用工具，实际操作软件
 
-## Author a method
+根据要做的操作和需要观察的反馈，选择会话中可用的工具，阅读必要说明，并连接到要体验的软件。可以用 computer-use 操作桌面，用 CDP 点击、输入和截图，也可以执行命令、调用服务或运行 `npm test`。用实际调用确认工具能够取得所需反馈，再据此继续或调整。
 
-Use `init` and `recipe new <id>` for non-overwriting scaffolds. The result is a draft, not a working test. Reuse existing framework tests; define an observable expectation with a project source, a stable test file/name and required evidence. Complete the body with procedure, cleanup and false-pass traps. Explicit project command enablement remains a separate authorized action. Run lint, then try normal and relevant faulty objects before claiming reusable maturity.
+建立适合活动的浏览器会话、进程或临时数据，明确哪些资源由自己创建和清理。操作真实数据或共享环境前核对授权；可能产生不可逆影响时，先准备必要的隔离与恢复办法。重试可能产生副作用的操作前，确认上次效果。结束后清理自己拥有的资源。
 
-## Boundaries
+调用出错时保存错误，检查输入、连接和工具用法，再重试或进一步探查。具体处理见[工具调用与观察](references/strategy-discovery.md#使用工具取得所需反馈)。
 
-The CLI currently runs only local checkout + command + verification + executable Node-test checks. Guided execution, dedicated visual acquisition/reference workflows and investigation completion are unsupported; stop with the returned reason. Existing test tools may be used inside declared command checks, but this does not automatically provide managed GUI provenance. Logs, screenshots, file existence and model explanations alone are not executable verification. Refinement creates a proposal/draft, never silently changes thresholds or approvals.
+## 比较前后状态，保留变化
+
+按用途保存初始状态和相关操作后的截图、输出或状态数据。需要比较时，选取对应材料，说明它们分别来自哪些操作和条件。代码变更后，可以重复相关步骤，与先前版本比较。
+
+保留变化的位置及前后材料，结合本次开发的目的解释变化。原来的界面可以作为参照，但不因此成为必须保持的样子。变化可能符合意图，也可能值得进一步观察或讨论；记录可以先保留，供后续继续理解。
+
+记录比较时使用的区域、时机、尺寸处理或遮罩等选择。采集不足或无法比较时，说明缺少什么，留下已经取得的内容。
+
+## 留下过程，便于继续
+
+为活动选择独立本地目录，例如 `.veripaka/activities/<unique-id>/`。用短记录说明进入时的状态、实际操作、软件回应和可继续的内容，将截图、日志、输出文件及比较结果与对应步骤关联。观察、当时的理解和后续解释分别写清；中断和失败尝试也可以帮助下一位参与者理解经过。
+
+按项目的隐私、忽略和保留约定管理材料。需要长期比较的截图或状态保存到项目参考位置，或使用清理后仍可访问的文件引用。分享前检查敏感内容、本机路径，以及所需文件能否取得。
+
+值得重复使用的步骤或方法，可以说明适用情境、目的、操作与观察、理由和限制，并引用相关记录。已有测试或说明足够时直接使用；一次活动也可以只留下经历，供之后比较、讨论或继续操作。
+
+## 在需要时检验明确要求
+
+某段活动需要回答明确要求时，选择能够支持相应判断的观察和检查，使用项目已有测试或验证方法。报告实际检查了什么、结果如何，以及没有覆盖的范围。
+
+使用 Veripaka 的 Node 验证命令时，先阅读[验证操作指南](references/node-verification.md)，按其中的入口、运行和结果要求执行。记录继续关联实际发生的过程，验证结论依据本次执行取得的结果。

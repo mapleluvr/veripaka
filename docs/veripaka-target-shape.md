@@ -677,8 +677,8 @@ Recipe 可能带脚本，本质上可执行项目代码；结构校验不是沙�
 
 ## 16. 材料索引与使用说明
 
-- [Draft](../Draft.txt)：产品方向的一手输入。
-- [research-0928 REPORT](../../.temp/research-0928/REPORT.md)：竞争形态与问题清单；绝对化结论按 §3 修正。
+- [Draft](Draft.txt)：产品方向的一手输入。
+- 本地研究报告 `.temp/research-0928/REPORT.md`（仓库根目录下的原工作材料，不随 Git 分发）：竞争形态与问题清单；绝对化结论按 §3 修正。
 - raw：`ArtJack__verdict.md`、`hannsxpeter__mythify.md`、`Kaiji-Z__stop-manual-testing.md`、`nano-step__eval-harness.md`、`NikaLuna365__parallax.md`：应用/证据/持续化机制线索。
 - raw：`DanielMendesSensei__Agent-Verification-Skills.md`、`amElnagdy__guard-skills.md`、`zhenthebuilder__agent-charter.md`：方法资格、写作与机械检查边界。
 - raw：`first-fluke__oh-my-agent.md`、`r-prem__agentest.md`、`AnshKanyadi__culpa.md`：profile 邻近先例、执行器与回放边界。
