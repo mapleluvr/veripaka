@@ -1,6 +1,8 @@
-# Veripaka 目标形态与骨架建议
+# veripaka 目标形态与骨架建议
 
-> **DEPRECATED — 已封存，仅供历史追溯。** 本文不再维护，不作为实现或验收依据；下文状态描述的是封存前的历史提案。当前设计以 [VERIPAKA_DESIGN.md](VERIPAKA_DESIGN.md) 为准，阶段与验收以 [IMPLEMENTATION_PHASES.md](IMPLEMENTATION_PHASES.md) 为准。保留原路径以避免历史引用失效。
+> **DEPRECATED — 已封存，仅供历史追溯。** 本文不再维护，不作为实现或验收依据；下文状态描述的是封存前的历史提案。当前采用的预期见 [state/](state/README.md)，当前工作见 [OVERVIEW](OVERVIEW.md)，实际结果见[实施记录](implementation/README.md)。保留原路径以避免历史引用失效。
+>
+> 宿主说明：下文的 Pi 优先或基于 pi-coding-agent 等表述属于历史设定。现行 veripaka 面向可加载 Skill 和调用脚本的 Agent，Pi 仅为接入示例。
 
 状态：brainstorm 提案；区分已有目标、结构推论与推荐默认值。本文不代表产品已实现，也不把示例字段冻结为 v1 API。
 
@@ -8,7 +10,7 @@
 
 ## 1. 核心判断
 
-**建议把 Veripaka 定位为面向 coding agent 的项目测试方法库与应用工具：把一次有效的验证办法，沉淀成下次能找得到、按项目条件执行、知道证据边界的 Test Recipe。**
+**建议把 veripaka 定位为面向 coding agent 的项目测试方法库与应用工具：把一次有效的验证办法，沉淀成下次能找得到、按项目条件执行、知道证据边界的 Test Recipe。**
 
 它的核心资产是“这个项目应该怎样验证，以及为什么这样验证”，核心产品闭环是：
 
@@ -93,7 +95,7 @@ Draft 中的三个使用场景可以统一到一个目标：**减少开发者反
 |---|---|---|
 | verdict | 系统采集事实、模型补判断；旧结论新鲜度；未测范围；发现的跨次关联 | 当前读取的是 README，未审计实现或复跑其 benchmark |
 | mythify | 实际执行与口头 claim 分离；可读文件；有限循环 | exit 0 只能证明对应检查的结果，不能保证检查语义正确 |
-| stop-manual-testing | 通用模板实例化到项目；诊断先于使用；区分机械检查与主观评估 | GATE 自声明不是强制执行；UI-only 不应在 Veripaka 中一律判定无能力，cu 正是合法入口之一 |
+| stop-manual-testing | 通用模板实例化到项目；诊断先于使用；区分机械检查与主观评估 | GATE 自声明不是强制执行；UI-only 不应在 veripaka 中一律判定无能力，cu 正是合法入口之一 |
 | eval-harness | 环境清单；结构化失败；显式 unknown；预算和互斥意识 | 三次输出相同不能证明非 flaky；字节不同也不等于行为不稳定；环境差异不是因果证明 |
 | Agent-Verification-Skills | 检查格式、覆盖、检出力、用户旅程是不同问题；不可验证独立表达 | mutation 只能覆盖所选故障类；它的 Python 支持不能推广为所有语言 |
 | agent-charter | 同一份声明可生成指令、运行检查和报告 | IFEval 输出约束成绩不能外推到项目测试效果或 profile 效果 |
@@ -106,7 +108,7 @@ Draft 中的三个使用场景可以统一到一个目标：**减少开发者反
 
 1. **“GitHub 不存在这种形态”降为“该次搜索尚未找到完整同形产品”。** 本地材料不含 REPORT 宣称的原始搜索 JSON；现有目录只有报告和 14 份 README。无法复核搜索全集、时间过滤和查询覆盖，不能从零结果推出不存在。
 2. **“不存在 default profiles”过强。** `oh-my-agent` raw README 已明确列出 Frontend / Backend / Fullstack 等 presets。它们不是项目测试方法 profile，但足以否定不加限定的“没有 profile 先例”。差异应落实为：是否能保存、选择、绑定和再次应用项目测试方法。
-3. **“机制 solved，直接复制”应改为“借鉴语义，验证本地实现”。** `flock` 是 Unix 工具；按 `(case, trigger)` 锁定还可能允许不同 trigger 同时修改同一资源。Veripaka 需要按实际资源定义互斥，不能照搬字符串或假设 worktree 隔离了数据库、端口和桌面。
+3. **“机制 solved，直接复制”应改为“借鉴语义，验证本地实现”。** `flock` 是 Unix 工具；按 `(case, trigger)` 锁定还可能允许不同 trigger 同时修改同一资源。veripaka 需要按实际资源定义互斥，不能照搬字符串或假设 worktree 隔离了数据库、端口和桌面。
 
 确定性检查也可能稳定地检查错误对象。所谓“Layer 1 绝对可靠”不能成为本项目的质量论据。
 
@@ -126,7 +128,7 @@ Agent 用 authoring Skill 把一条已知有效的方法写成 Recipe。已有�
 
 ### 4.3 把一次人工纠错留给下一次
 
-用户指出“页面显示保存成功，但刷新后丢了”。Veripaka 应把它转化为“跨状态边界复查持久化”的项目 Recipe，而不是只在历史报告里加一个 bug。
+用户指出“页面显示保存成功，但刷新后丢了”。veripaka 应把它转化为“跨状态边界复查持久化”的项目 Recipe，而不是只在历史报告里加一个 bug。
 
 沉淀至少保留：触发条件、为什么原检查漏掉、新的可观察判据、真实入口、复现步骤，以及证明这条方法能抓到此类问题的记录。下一次 Agent 应能主动找到它。
 
@@ -187,7 +189,7 @@ Agent 用 authoring Skill 把一条已知有效的方法写成 Recipe。已有�
 - 原始日志、截图、运行中断记录通常高频、大体积或含隐私，放 `.veripaka/runs`，默认不进入 Git。
 - 使用者已有文档惯例时，可以把 `corpusRoot` 显式指向 `.veripaka/library` 或其它位置。一次解析只能得到一个 corpus root：`.veripaka/config.json` 有显式值时用它，否则用 `docs/verification`。不扫描或隐式合并第二个根；只有选定根中的 `project.yaml` 有权威性。**逻辑归属比目录拼写更重要**。
 - `project.yaml` 只存共享的配置事实，`local.json` 只补本机解析信息。不得由本地文件偷偷放宽共享判据。
-- 普通测试代码继续由原测试框架管理，Veripaka 仅管理方法入口、特殊辅助文件与证据关系。
+- 普通测试代码继续由原测试框架管理，veripaka 仅管理方法入口、特殊辅助文件与证据关系。
 - 大型基线可用 Git LFS 或已有制品存储；引用必须有摘要和可访问性状态。本文不推荐首版自建对象存储。
 
 ### 5.3 文件维护规则
@@ -199,7 +201,7 @@ Agent 用 authoring Skill 把一条已知有效的方法写成 Recipe。已有�
 5. 运行保存实际读取的 Recipe、脚本、引用和配置摘要，并保留所需字节；不能只记一个以后会改变的路径。
 6. 源文件修改后旧报告仍是过去的事实，但不能自动成为当前版本的证明。新鲜度在使用旧证据时计算。
 7. 导出报告时要携带必要证据或稳定制品引用；不能只提交指向已忽略本机目录的 Markdown 链接。
-8. 桌面工具各自拥有的内部状态不能被 Veripaka 直接编辑。只保存其公开结果引用和必要副本。
+8. 桌面工具各自拥有的内部状态不能被 veripaka 直接编辑。只保存其公开结果引用和必要副本。
 
 ## 6. Test Recipe 的功能语义
 
@@ -393,7 +395,7 @@ requirement 指向已选定的项目需求；不得从当前实现推断期望�
 若迁移到 Playwright，继续使用同一真实 UI 路径；以浏览器可观察状态替换 agent 判读。
 ```
 
-适配到 command 模式时，Recipe 引用项目已有 Playwright 测试或专用脚本；记录用例身份、非空测试集合和逐 claim 结果。不要让 Veripaka 再实现一套浏览器定位器和断言语言。
+适配到 command 模式时，Recipe 引用项目已有 Playwright 测试或专用脚本；记录用例身份、非空测试集合和逐 claim 结果。不要让 veripaka 再实现一套浏览器定位器和断言语言。
 
 ## 9. CLI 行为建议
 
@@ -535,14 +537,14 @@ Profile 表达：适用任务、候选方法、必要覆盖、推荐次序、能
 
 ## 12. 与 Pi 和已有工具的分工
 
-| 组件 | 应拥有的职责 | Veripaka 的结合点 |
+| 组件 | 应拥有的职责 | veripaka 的结合点 |
 |---|---|---|
 | Pi | Agent 会话、模型和工具执行环境 | 分发 Skills；使用当前会话做选择与解释 |
 | 现有 pytest / Vitest / Playwright 等 | 测试发现、运行、断言、已有报告 | 引用真实命令和结果，不搬走测试 |
 | visual-primitives | 对显式坐标做裁剪、标注、颜色采样；相关 workflow helper 做 masked diff | 保存产物和解释；不能把 crop/color 成功当作视觉通过 |
 | cu | Windows 区域观察、有限动作、checkpoint 与效果不确定状态 | Agent 根据新观察继续；cu 的 completed 不等于应用业务成功 |
 | twcu | 有版本的顺序浏览器脚本、trace、视觉 signals | 映射 execution 与 signals；不负责认可 baseline |
-| Veripaka | 方法发现、项目绑定、应用计划、证据关联、反馈和复用 | 跨工具保持方法语义与结果边界 |
+| veripaka | 方法发现、项目绑定、应用计划、证据关联、反馈和复用 | 跨工具保持方法语义与结果边界 |
 
 本地 README 还有明确平台约束：cu 当前是 Windows preview，完整桌面观察尚未通过其 release acceptance；twcu 当前 owned-browser 主机边界是 Windows/Linux，README 不承诺 macOS。Profile 不能把这些约束包装成通用可用能力。
 
@@ -590,7 +592,7 @@ Pi 文档确认包可以分发 Skills，Skill 按需加载；不应把每条 Rec
 
 Recipe 可能带脚本，本质上可执行项目代码；结构校验不是沙箱。首版沿用用户已有的项目与宿主执行权限，记录所需能力和副作用，不发明“读取了文档就是授权”的规则。
 
-具体默认：查找、读取、lint、import 和 apply 不执行 Recipe 代码；command 模式只解析项目已启用的命名入口，保存 executable / argv / cwd / timeout，调用后捕获原始输出。内置或外来 Recipe 的导入不自动启用其脚本。启用由现有用户授权或项目流程覆盖，无需每次应用重复确认。Veripaka 不自行安装依赖、提权、提供 shell 沙箱、接管会话循环或绕过宿主的工具授权。agent-guided 的动作由宿主执行，收集时保留其来源性质；外部导入的手写收据不能冒充 Veripaka 直接采集的执行记录。
+具体默认：查找、读取、lint、import 和 apply 不执行 Recipe 代码；command 模式只解析项目已启用的命名入口，保存 executable / argv / cwd / timeout，调用后捕获原始输出。内置或外来 Recipe 的导入不自动启用其脚本。启用由现有用户授权或项目流程覆盖，无需每次应用重复确认。veripaka 不自行安装依赖、提权、提供 shell 沙箱、接管会话循环或绕过宿主的工具授权。agent-guided 的动作由宿主执行，收集时保留其来源性质；外部导入的手写收据不能冒充 veripaka 直接采集的执行记录。
 
 桌面输入、网络访问、数据写入等实际能力与副作用都须在方法 / 绑定中列明；声明只能帮助选择和审查，不能被宣传为操作系统层强制隔离。是否允许某个操作仍由既有授权与具体目标环境决定。
 
@@ -646,7 +648,7 @@ Recipe 可能带脚本，本质上可执行项目代码；结构校验不是沙�
 
 ### M3：检验是否值得继续扩展
 
-用固定任务、固定模型/工具条件做 paired evaluation：裸 Agent、只有通用自测 Skill、Veripaka 方法库。使用相同项目版本的隔离副本，控制顺序与缓存污染；判定答案由独立外部检查或盲审提供。
+用固定任务、固定模型/工具条件做 paired evaluation：裸 Agent、只有通用自测 Skill、veripaka 方法库。使用相同项目版本的隔离副本，控制顺序与缓存污染；判定答案由独立外部检查或盲审提供。
 
 优先指标：用户纠错/补充次数、人工检查时间、真实缺陷检出、false pass、总耗时与实际模型成本。协议合规率单独报告，不能替代任务成功率。
 

@@ -1,6 +1,6 @@
 # 仓库检查脚本
 
-这些脚本检查 Veripaka 的实现与交付。项目的可复用体验流程放在项目方法目录中；实际调用示例见 [examples/](../examples/README.md)。
+这些脚本检查 veripaka 的实现与交付。项目的可复用体验流程放在项目方法目录中；实际调用示例见 [examples/](../examples/README.md)。
 
 | 脚本 | 用途 | 运行条件与输出 |
 | --- | --- | --- |
@@ -16,7 +16,7 @@ npm run smoke:automation
 
 npm 缓存齐全时加 `-- --offline`。脚本使用新消费目录，保留每次调用和截图等材料；不会向公共 registry 发布本项目。
 
-## 模型试用
+## 模型试用（Pi 示例）
 
 ```text
 node scripts/pi-smoke.mjs <consumer> <pi-cli.js> <label> [task-file]

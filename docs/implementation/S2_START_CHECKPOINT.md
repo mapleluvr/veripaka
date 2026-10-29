@@ -36,7 +36,7 @@ Node **24.15.0**；Pi **0.99.1**；Python **3.12.7**；Pillow **10.4.0**。S1 �
 
 ## 4. 真实浏览器控制：DOM 绿不等于画面正确
 
-父 Agent 用现有 `playwright-core` **1.58.2** 驱动 Chrome **153.0.8010.53**，访问本轮启动的随机回环端口 HTTP 页面。该 Playwright 来自本机已有 openclaw 依赖，**不是已加入 Veripaka 的交付依赖**。
+父 Agent 用现有 `playwright-core` **1.58.2** 驱动 Chrome **153.0.8010.53**，访问本轮启动的随机回环端口 HTTP 页面。该 Playwright 来自本机已有 openclaw 依赖，**不是已加入 veripaka 的交付依赖**。
 
 正常页和白色遮挡页中，按钮的 DOM `visible`、边界框与点击后的 `Saved` 均正常，但后一张真实截图没有按钮画面。父 Agent 查看了两张图，再以 Pillow 计算 `[44,108,244,156]` 区域：9,600 像素中 **9,491** 个不同，自比较为 **0**。
 

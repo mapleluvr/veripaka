@@ -1,7 +1,7 @@
-Introducing Veripaka — aka pi rev(iew)
+Introducing veripaka
 Experience the software. Keep the process. Make change visible.
 
-Veripaka provides guidance and infrastructure for coding agents to experience software as users or consumers. It helps them choose paths through the software, use tools to operate and observe it, compare states, automate suitable steps, and record what happened.
+veripaka provides guidance and infrastructure for coding agents to experience software as users or consumers. It helps them choose paths through the software, use tools to operate and observe it, compare states, automate suitable steps, and record what happened.
 
 The work can happen through a desktop, a browser, a CLI, an API, an SDK, or a test framework. Computer use, browser control through CDP, and npm test are different ways of making contact with software. The choice follows the activity, the object, and the capabilities actually available.
 
@@ -37,8 +37,8 @@ Automation at the right level
 
 Preparation, operation, capture, replay, comparison, and judgment can be automated separately. An agent may carry out the path while a person helps interpret the result. Human-in-the-loop participation is part of the activity, not merely a fallback.
 
-Veripaka works with Pi's sessions, models, permissions, and available tools. It keeps project-owned methods and references in readable files, and connects local activity records with the materials they describe. Subsequent sessions can recover the conditions, revisit the experience, and decide what to do next.
+veripaka works with agents that can load the Skill and execute scripts. The host supplies sessions, models, permissions, and tools; Pi is one integration example. veripaka keeps project-owned methods and references in readable files, and connects local activity records with the materials they describe. Subsequent sessions can recover the conditions, revisit the experience, and decide what to do next.
 
 The goal is to make experience easier to undertake and easier to carry forward.
 
-See README.md to start, docs/VERIPAKA_DESIGN.md for the design, and docs/IMPLEMENTATION_PHASES.md for the construction route.
+See README.md to start, docs/state/README.md for the adopted product expectations, and docs/OVERVIEW.md for current work.

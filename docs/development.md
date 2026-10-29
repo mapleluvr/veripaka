@@ -1,6 +1,6 @@
-# Veripaka 开发与运行说明
+# veripaka 开发与运行说明
 
-本文说明构建、安装、过程材料、Node 断言验证及运行恢复。产品工作方式见[设计](VERIPAKA_DESIGN.md)，建设与检验的依赖见[实施阶段](IMPLEMENTATION_PHASES.md)。
+本文说明构建、安装、过程材料、Node 断言验证及运行恢复。产品的用途、行为与接口见[当前预期](state/README.md)，当前工作见 [OVERVIEW](OVERVIEW.md)，文档分工见[维护说明](maintaining-docs.md)。
 
 ## 本地开发
 
@@ -37,7 +37,7 @@ git check-ignore -v .veripaka/activities/example/record.json
 
 按改动运行相应检查：代码和执行契约运行 typecheck 与回归；打包或安装入口变化再运行实际安装烟测；文档检查链接和命令。npm 包携带公开运行代码、Skill、指南、脚本和示例，排除本地运行及原始 evidence，logo 仅携带 README 使用的图片。用 `npm pack --dry-run --json` 查看实际文件清单。GitHub 公开仓库是源码获取与协作入口，构建、打包和独立项目安装按下面步骤进行。
 
-## 本地打包与 Pi 安装
+## 本地打包与安装
 
 从源码生成 tarball：
 
@@ -49,20 +49,29 @@ npm pack
 
 ```sh
 npm install --ignore-scripts --no-audit --no-fund /absolute/path/to/veripaka-0.1.0-alpha.1.tgz
+```
+
+Agent 按宿主支持的方式加载 `node_modules/veripaka/skills/veripaka/SKILL.md`，并使用宿主提供的脚本执行与操作工具。普通程序可以直接导入 `veripaka/core`，或调用 `node node_modules/veripaka/dist/src/cli/main.js`。Skill、core 和 CLI 不依赖特定 Agent 宿主。
+
+包携带参考文件和相对 launcher。安装检查使用真实 tarball 和独立目录，核对正文、参考与包内 `dist/src` 的路径；模型试用另行复核实际读取的文件、工具调用及留下的产物。
+
+### Pi 接入示例
+
+Pi 可以在目标项目中声明已安装的包：
+
+```sh
 pi install ./node_modules/veripaka -l --approve
 ```
 
-第二条命令在该项目的 `.pi/settings.json` 中声明包。`--approve` 表示信任本次读取的项目配置，应在审阅后使用。`pi install` 是包管理命令，不混入会话隔离参数。
+该命令在项目的 `.pi/settings.json` 中声明包。`--approve` 表示信任本次读取的项目配置，应在审阅后使用。`pi install` 是包管理命令，不混入会话隔离参数。
 
-包声明 Skill，并携带参考文件和相对 launcher。安装检查使用真实 tarball 和独立目录，核对正文、参考与包内 `dist/src` 的路径。通过模型实际读取的文件和工具调用，检查指导怎样被使用。
-
-直接从源码加载时，在目标项目启动：
+也可以直接加载源码中的 Skill，在目标项目目录启动：
 
 ```sh
 pi --skill /absolute/path/to/veripaka/skills/veripaka/SKILL.md
 ```
 
-使用 `/skill:veripaka <委托>` 显式展开正文。日常活动保留需要的工具与扩展；`--no-extensions` 会影响发现和加载的扩展，也会影响依赖这些扩展的工具，适用于有意隔离的测试场景。
+在 Pi 中使用 `/skill:veripaka <委托>` 显式展开正文。日常活动保留需要的工具与扩展；`--no-extensions` 会影响发现和加载的扩展，也会影响依赖这些扩展的工具，适用于有意隔离的 Pi 测试场景。其他宿主按各自的约定加载 Skill，无需使用 Pi 的命令或配置。
 
 ## 活动与材料
 
@@ -76,7 +85,7 @@ Agent 和宿主工具在 `.veripaka/activities/<unique-id>/` 组织本地活动�
 
 ## 重复执行一段操作并比较
 
-普通脚本从 `veripaka/core` 导入 `defineFlow`、运行、文件保存、参照、比较及外部程序接口，直接组合已有工具。CLI 提供 `flow new/run`、`reference create`、`compare` 和 `activity inspect/export`，使用新目录保存结果。公开类型、参数、产物格式和资源归属见[自动化开发说明](automation.md)及其包内参考。
+普通脚本从 `veripaka/core` 导入 `defineFlow`、运行、文件保存、参照、比较及外部程序接口，直接组合已有工具。CLI 提供 `flow new/run`、`reference create`、`compare` 和 `activity inspect/export`，使用新目录保存结果。公开类型、参数、产物格式和资源归属见[自动化开发说明](./automation.md)及其包内参考。
 
 [HTTP 设置流程](../examples/backend/automation/README.md)采集服务响应，[浏览器流程](../examples/browser/README.md)执行实际页面操作并截图。采集与比较各有独立记录；比较可以在另一个进程中读取旧文件，不再次操作软件。参照具有独立寿命，差异保留自己的含义。
 
@@ -84,7 +93,7 @@ Agent 和宿主工具在 `.veripaka/activities/<unique-id>/` 组织本地活动�
 
 ## Node command 验证
 
-这条路径使用 local checkout、显式启用的 Node-test command，以及唯一命名的顶层测试。项目原有框架拥有发现、执行和断言，Veripaka 将原生事件关联到冻结检查。
+这条路径使用 local checkout、显式启用的 Node-test command，以及唯一命名的顶层测试。项目原有框架拥有发现、执行和断言，veripaka 将原生事件关联到冻结检查。
 
 从源码调用：
 

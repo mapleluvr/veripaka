@@ -1,6 +1,6 @@
 DEPRECATED — 已封存，仅供历史追溯。
 本文不再维护，不作为实现或验收依据。下文建议已由组合设计取舍。
-当前设计：docs/VERIPAKA_DESIGN.md；阶段与验收：docs/IMPLEMENTATION_PHASES.md。
+当前采用的预期：docs/state/；工作入口：docs/OVERVIEW.md；实际记录：docs/implementation/。
 保留原路径以避免历史引用失效。
 
 --- 原文 ---
@@ -28,7 +28,7 @@ DEPRECATED — 已封存，仅供历史追溯。
 - Recipe 不等于脚本、用例或一次运行。
 - 方法、项目绑定、Profile、Plan、Run 的语义要分开，但不必各建一个子系统。
 - 使用 Markdown 正文加结构化元数据，保留方法解释。
-- 真实测试继续留在原框架中，不迁移到 Veripaka 重写。
+- 真实测试继续留在原框架中，不迁移到 veripaka 重写。
 - 不能把 exit 0、截图存在、调用完成当作业务通过。
 - 方法升级不能静默改变项目判据。
 - pi 消费路径、搜索和冷上下文复用应早于复杂 delta、全局库、并发和 dashboard。
@@ -140,7 +140,7 @@ Agent 写一份 results.json
 
 见 docs/veripaka-target-shape.md:256。
 
-这很切中 Veripaka：
+这很切中 veripaka：
 
 ▎ 一份只有作者自己知道如何执行的方法，即使检出力不错，也没有充分证明它是一份可供 Agent 复用的 Recipe。
 
@@ -254,7 +254,7 @@ kind: verification
 docs/verification/   方法资产
 .veripaka/           运行数据
 
-因为 Veripaka 的长期资产本来就是应该被人阅读、审查和修改的方法文档。可配置单一 corpus root 也解决了团队惯例问题。
+因为 veripaka 的长期资产本来就是应该被人阅读、审查和修改的方法文档。可配置单一 corpus root 也解决了团队惯例问题。
 
 不过，我会保留上一份的 README 策略：
 

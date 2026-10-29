@@ -1,6 +1,6 @@
-# Veripaka 设计方案 v2
+# veripaka 设计方案 v2
 
-> **DEPRECATED — 已封存，仅供历史追溯。** 本文不再维护，不作为实现或验收依据；其中的接口、命名与路线可能已被撤销。当前设计以 [VERIPAKA_DESIGN.md](../docs/VERIPAKA_DESIGN.md) 为准，阶段与验收以 [IMPLEMENTATION_PHASES.md](../docs/IMPLEMENTATION_PHASES.md) 为准。保留原路径以避免历史引用失效。
+> **DEPRECATED — 已封存，仅供历史追溯。** 本文不再维护，不作为实现或验收依据；其中的接口、命名与路线可能已被撤销。当前采用的预期见 [state/](../docs/state/README.md)，当前工作见 [OVERVIEW](../docs/OVERVIEW.md)，实际结果见[实施记录](../docs/implementation/README.md)。保留原路径以避免历史引用失效。
 
 基于 v1 的自审修订。删掉过度工程化，修正结构性问题，保留真正确定的部分。
 
@@ -8,7 +8,7 @@
 
 ## 一、定位（不变）
 
-**Test Recipe Library + CLI。** 其他工具持久化测试结果，Veripaka 持久化测试方法。  
+**Test Recipe Library + CLI。** 其他工具持久化测试结果，veripaka 持久化测试方法。
 差异化：可管理、可搜索、跨项目可移植的 Recipe 语料库 + 预设 Profile 系统。
 
 ---
@@ -228,9 +228,9 @@ execution_strategy:
 
 ### Attribution 模型（重新设计）
 
-v1 直接搬运 eval-harness 的 4-class attribution（`SKILL_CHANGED / FIXTURE_STALE / MODEL_CHANGED / UNKNOWN_DRIFT`），这是为 LLM 行为漂移设计的，对 Veripaka 的场景不适用。
+v1 直接搬运 eval-harness 的 4-class attribution（`SKILL_CHANGED / FIXTURE_STALE / MODEL_CHANGED / UNKNOWN_DRIFT`），这是为 LLM 行为漂移设计的，对 veripaka 的场景不适用。
 
-Veripaka 的实际故障来源：
+veripaka 的实际故障来源：
 
 | Class | 触发条件 |
 |---|---|
@@ -285,9 +285,9 @@ paka history                          # 运行历史列表
 
 Visual baseline 是项目特定的，E2E flow 是项目特定的。跨项目真正可复用的可能只有：recipe schema 模板（不含具体路径和阈值）+ 工具调用模式。如果是这样，`~/.veripaka/recipes/` 全局库的优先级要重新评估——它可能只是个人的模板草稿库，而不是真正可直接 apply 的成品。
 
-**2. Veripaka 作为 executor 的边界**
+**2. veripaka 作为 executor 的边界**
 
-"轻量 executor + 委托工具"是暂定方向。实际使用中，agent 可能直接读取 recipe YAML 然后自己调工具，Veripaka 退化为纯 registry。这两条路的实现成本差距很大，在有人实际用 `paka run` 之前无法判断哪条更合理。
+"轻量 executor + 委托工具"是暂定方向。实际使用中，agent 可能直接读取 recipe YAML 然后自己调工具，veripaka 退化为纯 registry。这两条路的实现成本差距很大，在有人实际用 `paka run` 之前无法判断哪条更合理。
 
 **3. Solo 还是 Team 是主要场景**
 

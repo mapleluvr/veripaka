@@ -1,34 +1,34 @@
-# Veripaka 文档
+# veripaka 文档
 
-Veripaka 帮助 Agent 实际使用软件、观察反馈，并留下可以继续使用的记录。体验路径、工具、状态比较和自动执行的步骤，共同支持这些活动。
+veripaka 帮助 Agent 将值得重复的软件操作、信息收集和比对写成自动化脚本，并留下可以继续使用的记录。它面向支持加载 Skill 和调用脚本的 Agent，core 与 CLI 独立于宿主。
 
-## 从工作进入
+## 使用
 
 | 要做什么 | 入口 |
 | --- | --- |
-| 理解产品并开始使用 | [根 README](../README.md) |
-| 理解体验路径、工具、参照、记录与验证怎样配合 | [软件体验活动设计](VERIPAKA_DESIGN.md) |
-| 使用和修订 Agent 指导 | [Veripaka Skill](../skills/veripaka/SKILL.md)及其参考 |
-| 安排建设、检验与后续取舍 | [实施阶段](IMPLEMENTATION_PHASES.md) |
-| 将重复流程写成脚本、保存参照、比较已有材料 | [自动化开发说明](automation.md) |
+| 理解项目并开始使用 | [根 README](../README.md) |
+| 编写脚本、保存参照、比较和导出 | [自动化说明](./automation.md)与[完整指南](../skills/veripaka/references/automation.md) |
+| 加载与修订 Agent 指导 | [veripaka Skill](../skills/veripaka/SKILL.md) |
+| 使用 PWCU 包装的 GUI 操作 | [与 PWCU 一起使用](pwcu.md) |
 | 运行 HTTP、浏览器或明确断言示例 | [示例索引](../examples/README.md) |
-| 构建、安装、编写断言方法、取消与恢复 | [开发与运行说明](development.md) |
+| 构建、安装、取消与恢复 | [开发与运行说明](development.md) |
 | 选择安装烟测、证据检查或模型试用 | [仓库脚本](../scripts/README.md) |
-| 阅读对外表达 | [Introduction](intro_draft.txt) |
-| 了解取舍来路 | [提案索引](proposals/README.md) |
 
-主设计描述成果的工作方式，阶段文件组织任务与依赖。Skill 和操作说明帮助实际工作，实施记录保存发生过什么。各文档按用途维护，避免在产品介绍中反复夹入临时施工状态。
+Pi 的安装与会话命令是接入示例，其他 Agent 按宿主约定加载 Skill 和调用脚本。
 
-## 实施记录与历史
+## 理解与维护产物
 
-[自动化首版记录](implementation/AUTOMATION_V1_2026-10-16.md)保存 core、白盒脚本、CLI、独立参照及导出的实现和消费端检查；[实施计划](implementation/AUTOMATION_V1_PLAN.md)说明交付范围与各批验收。记录包含一次实际安装后的模型试用，以及未被后续成功覆盖的失败。
+[OVERVIEW](OVERVIEW.md)是一句话定位与当前工作入口。[state/](state/README.md)集中描述当前采用的预期，按用途、执行、材料、验证和分发组织。实现、测试和后续讨论据此核对同一个产物。
 
-[文档重构记录](implementation/DOCUMENT_REFACTOR_2026-10-16.md)保存 2026-10-16 的迁移范围、修改前备份、文档检查和实际包内验证。[候选 core 试写记录](implementation/CORE_AUTOMATION_DRAFT_2026-10-16.md)保存 HTTP 与浏览器流程共用接口、分离采集与比较、受控变化及独立安装的实际结果。
+[文档维护说明](maintaining-docs.md)说明状态声明、OpenSpec 变更、临时材料和事实记录的关系。源码仓库中的 `openspec/` 已初始化，承接后续变更；临时计划、草稿和实验输出放在被忽略的 `docs/.temp/`。
 
-[S1 验收记录](implementation/S1_EVIDENCE_CHECKPOINT.md)保存本地 Node 验证、安装与冷复用在声明环境中的事实及原始材料。[早期 S2 记录](implementation/S2_START_CHECKPOINT.md)保存 2026-09-30 路线下的能力探测、候选方法和校准，按它当时的问题范围理解。
+## 来路与事实
 
-[图像读取复验](implementation/IMAGE_READ_REVALIDATION_2026-09-30.md)与[此前传输诊断](implementation/IMAGE_TRANSPORT_DIAGNOSIS_2026-09-30.md)保存具体环境中的失败和恢复经历。新活动核实自己的工具与对象，历史记录既提供线索，也保留其条件。
+- [历史提案索引](proposals/README.md)：已经发生的讨论、选择、采纳范围及需求来源。
+- [实施记录索引](implementation/README.md)：实际实现、运行、环境、验收和限制。
+- [本次文档整理记录](implementation/DOCUMENT_STRUCTURE_2026-10-30.md)：预期声明的来源、迁移映射与检查。
+- [英文介绍](intro_draft.txt)：面向首次了解项目的表达。
 
-[P002](proposals/002_EXPERIENCE_INFRASTRUCTURE_REFACTOR.md)记录体验基础设施的重构取舍，采纳内容进入主设计、阶段和 Skill。[原始 brief](Draft.txt)作为需求来源保留。被取代的提案原地标记 DEPRECATED，完整清单见提案索引。
+`VERIPAKA_DESIGN.md` 和 `IMPLEMENTATION_PHASES.md` 原地保留并标记为历史入口，当前预期与工作分别由 `state/` 和 `OVERVIEW.md` 承接。既有原始 brief、提案和阶段编号按当时条件阅读。
 
-历史验收、校准和原始 evidence 不因目的或路线修订而改写。新的运行与检验形成新的记录，使后来者能够区分当时的观察、解释与后续决定。原始档案在[源码仓库](https://github.com/mapleluvr/veripaka/tree/main/docs/implementation/evidence)中保留，不随 npm 包分发；提案和实施记录引用的源码、测试与原始材料请在仓库中阅读。本地 `.temp/` 实验目录也不属于交付内容。
+原始 evidence 在[源码仓库](https://github.com/mapleluvr/veripaka/tree/main/docs/implementation/evidence)保留，npm 包排除这些档案和本地工作材料。历史记录中涉及源码、测试、原始证据及本机实验的引用，按各自说明在仓库或当时环境阅读。

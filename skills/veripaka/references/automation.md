@@ -2,7 +2,7 @@
 
 当一段操作和观察值得反复执行时，将它写成项目里的普通 ESM 源码。脚本直接调用工具、库和已有程序；`veripaka/core` 保存运行与文件关系，帮助选择参照、再次比较和搬运结果。循环、条件、等待和恢复由源码表达，稳定流程执行时不逐步调用模型。
 
-本指南中的命令接在 `node <skill-directory>/../_shared/run-veripaka.mjs --project <project-directory>` 后。已安装项目也可使用 `veripaka`。路径相对于项目解析；脚本入口和比较模块位于项目内，输入输出目录按调用参数选择。
+本指南中的命令接在 `node <package-directory>/dist/src/cli/main.js --project <project-directory>` 后。CLI 已加入 PATH 时也可使用 `veripaka`；加载 Skill 的宿主还可调用包内相对入口 `node <skill-directory>/../_shared/run-veripaka.mjs --project <project-directory>`。这些入口不要求使用特定 Agent。路径相对于项目解析；脚本入口和比较模块位于项目内，输入输出目录按调用参数选择。
 
 ## 编写和运行
 

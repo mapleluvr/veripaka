@@ -2,7 +2,7 @@
 
 This project demonstrates one explicit-assertion path within a software experience activity. Two trial methods use real HTTP requests and private file storage to check input rejection and persistence across a service restart. Their requirements are in [the service behavior](../behavior.md).
 
-Read the methods with `find settings --json` or `recipe show <id> --json`, using the installed Veripaka Skill launcher. The `backend` profile combines [api-contract](recipes/api-contract/RECIPE.md) and [settings-persistence](recipes/settings-persistence/RECIPE.md).
+Read the methods with `find settings --json` or `recipe show <id> --json`, using the installed veripaka Skill launcher. The `backend` profile combines [api-contract](./recipes/api-contract/RECIPE.md) and [settings-persistence](./recipes/settings-persistence/RECIPE.md).
 
 The question mapping is in `verification-input.json`. Use `apply backend --input verification-input.json --json`, then `run <returned-run-id> --json`. Apply prepares a frozen plan; run invokes the existing Node tests with private data directories and dynamic loopback ports, captures native events, and evaluates the selected assertions.
 

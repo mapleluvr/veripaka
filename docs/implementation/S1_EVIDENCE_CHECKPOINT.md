@@ -7,7 +7,7 @@
 
 ## 1. 版本与环境
 
-- Veripaka：`0.1.0-alpha.1`，private / unpublished。
+- veripaka：`0.1.0-alpha.1`，private / unpublished。
 - Node：`v24.15.0`；npm：`11.12.1`；Windows 11，`10.0.26200`；Pi：`0.86.1`。
 - Git 当时为 `feat/s1-evidence` 的 unborn 分支，无 commit，因此使用内容摘要绑定实现，不能引用虚构的提交号。
 - 测试 tarball：`.temp/s1-closure/veripaka-0.1.0-alpha.1.tgz`，23,106 bytes。

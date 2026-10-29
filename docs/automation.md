@@ -1,6 +1,8 @@
-# 从普通脚本使用 Veripaka core
+# 从普通脚本使用 veripaka core
 
-Veripaka 将值得重复的操作和观察保存为白盒源码。脚本直接调用工具与比较函数，core 提供运行记录、文件、独立参照、外部程序调用和结果搬运。稳定流程直接执行，Agent 根据运行材料理解变化并维护流程。
+veripaka 将值得重复的操作和观察保存为白盒源码。脚本直接调用工具与比较函数，core 提供运行记录、文件、独立参照、外部程序调用和结果搬运。稳定流程直接执行，Agent 根据运行材料理解变化并维护流程。
+
+core 与 CLI 可以由普通程序直接调用。Agent 按宿主支持的方式加载 Skill 并调用脚本；Pi 接入是[安装指南](development.md#pi-接入示例)中的一个例子。
 
 **完整 API、CLI 与文件约定见包内[自动化脚本指南](../skills/veripaka/references/automation.md)**。这份指南随 Skill 分发，安装后的 Agent 可以在同一位置读取。
 
@@ -52,4 +54,4 @@ node dist/src/cli/main.js compare .veripaka/activities/example-second --referenc
 
 ## 开发与检验
 
-设计关系见[主设计](VERIPAKA_DESIGN.md)，本轮建设范围见[首版实施计划](implementation/AUTOMATION_V1_PLAN.md)。仓库测试覆盖并发记录、资源归属、输入与文件错误、终态保护、比较失败、选定导出、真实外部程序及两条示例；独立安装与具体实验事实保存在实施记录。
+用途、接口和条件见[当前预期](state/README.md)，当前工作见 [OVERVIEW](OVERVIEW.md)。仓库测试覆盖并发记录、资源归属、输入与文件错误、终态保护、比较失败、选定导出、真实外部程序及两条示例；独立安装与具体实验事实见[实施记录](implementation/README.md)。

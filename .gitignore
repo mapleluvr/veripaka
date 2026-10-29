@@ -5,7 +5,7 @@ dist/
 coverage/
 .nyc_output/
 
-# Local experiments, backups and package archives
+# Local plans, experiments and backups (including docs/.temp/), plus package archives
 .temp/
 *.tgz
 

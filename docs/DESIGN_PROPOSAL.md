@@ -1,10 +1,12 @@
-# Veripaka 项目设计方案
+# veripaka 项目设计方案
 
-> **DEPRECATED — 已封存，仅供历史追溯。** 本文不再维护，不作为实现或验收依据；其中的接口、路线、时间估计与产品主张可能已被撤销。当前设计以 [VERIPAKA_DESIGN.md](VERIPAKA_DESIGN.md) 为准，阶段与验收以 [IMPLEMENTATION_PHASES.md](IMPLEMENTATION_PHASES.md) 为准。保留原路径以避免历史引用失效。
+> **DEPRECATED — 已封存，仅供历史追溯。** 本文不再维护，不作为实现或验收依据；其中的接口、路线、时间估计与产品主张可能已被撤销。当前采用的预期见 [state/](state/README.md)，当前工作见 [OVERVIEW](OVERVIEW.md)，实际结果见[实施记录](implementation/README.md)。保留原路径以避免历史引用失效。
+>
+> 宿主说明：下文的 Pi 优先或基于 pi-coding-agent 等表述属于历史设定。现行 veripaka 面向可加载 Skill 和调用脚本的 Agent，Pi 仅为接入示例。
 
 ## 执行摘要
 
-Veripaka 是一个基于 pi-coding-agent 的测试方法管理工具，定位为 **Agent-native Test Recipe Library + CLI**。根据调研结果，其核心差异化能力（可管理、可搜索、可移植的测试方法语料库 + 预设 Profile 系统）在 GitHub 上尚未被占领。
+veripaka 是一个基于 pi-coding-agent 的测试方法管理工具，定位为 **Agent-native Test Recipe Library + CLI**。根据调研结果，其核心差异化能力（可管理、可搜索、可移植的测试方法语料库 + 预设 Profile 系统）在 GitHub 上尚未被占领。
 
 ---
 
@@ -17,7 +19,7 @@ Veripaka 是一个基于 pi-coding-agent 的测试方法管理工具，定位为
 - eval-harness 的 `baseline.json` + `runs/<ts>/` + `history.ndjson` 模式已在生产环境运行
 - mythify 的 `.mythify/` 单目录设计简洁且可工作
 
-**Veripaka 采用的结构**:
+**veripaka 采用的结构**:
 
 ```
 <project-root>/.veripaka/           # 项目本地状态（Team 模式，可提交）
@@ -361,12 +363,12 @@ vp status
    - 命令封装: `cu observe` + `cu execute` → Recipe YAML
 
 3. **twcu (Batched Visual Tests, WIP)**:
-   - Veripaka 提供 Recipe 库
+   - veripaka 提供 Recipe 库
    - twcu 提供批量执行引擎
    - 通过 `execution.command` 调用 twcu
 
 **集成策略**:
-- Veripaka 是 **编排层**，不重新实现工具
+- veripaka 是 **编排层**，不重新实现工具
 - 依赖声明在 Recipe 的 `dependencies` 字段
 - 工具不可用时，Recipe 自动标记为 `blocked`（借鉴 verdict）
 
@@ -376,7 +378,7 @@ vp status
 
 ### 3.1 执行模式选择
 
-**选项 A: Veripaka 自己执行**
+**选项 A: veripaka 自己执行**
 - ✅ 可控性强，能实现 concurrency + cost gating + isolation
 - ❌ 需要维护执行引擎，复杂度高
 
@@ -385,7 +387,7 @@ vp status
 - ❌ 无法保证跨工具的一致性体验
 
 **建议**: **Hybrid 模式**
-- Veripaka 提供轻量执行器（支持 shell command + flock 并发控制）
+- veripaka 提供轻量执行器（支持 shell command + flock 并发控制）
 - 复杂执行委托给专门工具（twcu, cu）
 - 通过 `execution.sandbox` 字段声明隔离需求
 
@@ -393,12 +395,12 @@ vp status
 
 ### 3.2 与 Agent Skills 的关系
 
-**问题**: Veripaka 应该暴露为 Agent Skill 吗？
+**问题**: veripaka 应该暴露为 Agent Skill 吗？
 
 **方案 A: CLI-first，Skill 作为包装**
 - CLI: `vp run`
 - Skill: `skills/veripaka/SKILL.md` 包装 CLI 调用
-- Agent 通过 Skill 触发 Veripaka
+- Agent 通过 Skill 触发 veripaka
 
 **方案 B: Skill-native，CLI 作为辅助**
 - Skill: `skills/veripaka-frontend/SKILL.md`
@@ -419,7 +421,7 @@ vp status
 **候选方案**:
 1. **Git-based Registry**: GitHub repo 作为 Recipe 仓库
 2. **npm-style Package**: `npx veripaka add <recipe-package>`
-3. **Built-in Catalog**: Veripaka 内置精选 Recipe 集合
+3. **Built-in Catalog**: veripaka 内置精选 Recipe 集合
 
 **建议**: **三层架构**
 - **Layer 1**: 内置 Catalog（10-20 个高质量 Recipe）
@@ -438,7 +440,7 @@ vp status
 - 3-sample majority voting
 - 必须有 deterministic check 作为 fallback
 
-**Veripaka 的策略**:
+**veripaka 的策略**:
 1. **优先级**: Deterministic checks > LLM judge
 2. **透明性**: `llm_judge` 结果必须显示 confidence + 3 samples
 3. **成本控制**: LLM judge 的 Recipe 必须声明 `cost.token_estimate`
@@ -467,15 +469,15 @@ vp status
 
 1. **不要重新发明 self-test**:
    - 自我验证已被 `oh-my-agent` (1327★) + `verdict` (2★) 占领
-   - Veripaka 应 **消费** 这些机制，而非重新实现
+   - veripaka 应 **消费** 这些机制，而非重新实现
 
 2. **不要忽略 Flaky 处理**:
    - eval-harness 和 verdict 都有强制 expiry 的 quarantine 机制
-   - Veripaka 必须从 Day 1 支持 Flaky 隔离
+   - veripaka 必须从 Day 1 支持 Flaky 隔离
 
 3. **不要让 Profile 变成空文档**:
    - 典型 `qa-expert.md` 的失败在于只有散文，没有可执行内容
-   - Veripaka 的 Profile 必须是 **可执行的 Recipe 集合**，而非指导原则
+   - veripaka 的 Profile 必须是 **可执行的 Recipe 集合**，而非指导原则
 
 ---
 
@@ -566,7 +568,7 @@ vp status
 
 ### 用户指标
 
-1. **采用率**: 10 个项目在使用 Veripaka（6 个月内）
+1. **采用率**: 10 个项目在使用 veripaka（6 个月内）
 2. **Profile 覆盖**: 80% 的项目使用预设 Profile
 3. **Recipe 复用**: 平均每个项目使用 5+ 个跨项目 Recipe
 
@@ -574,7 +576,7 @@ vp status
 
 ## 七、与竞品的差异化
 
-| 维度 | Veripaka | verdict | eval-harness | mythify |
+| 维度 | veripaka | verdict | eval-harness | mythify |
 |------|----------|---------|--------------|---------|
 | **核心定位** | Test Recipe Library | QA Agent | Behavior Regression Harness | Verify-gated Loop |
 | **Recipe 管理** | ✅ 可搜索、可移植 | ❌ 24-technique catalog（静态文档） | ❌ Check kinds（硬编码） | ❌ Verify command（内联） |
@@ -583,8 +585,8 @@ vp status
 | **可扩展性** | ✅ Recipe YAML + Plugin 机制 | ⚠️ Skill + MCP | ⚠️ Bash + jq | ⚠️ MCP fanout |
 | **独立性** | ✅ CLI-first, Agent-optional | ⚠️ Claude Code plugin 为主 | ✅ Bash script | ✅ Python CLI |
 
-**Veripaka 的独特价值**:
-1. **可管理的方法库**: 其他工具持久化结果，Veripaka 持久化方法
+**veripaka 的独特价值**:
+1. **可管理的方法库**: 其他工具持久化结果，veripaka 持久化方法
 2. **预设 Profile**: 开箱即用的领域最佳实践
 3. **跨项目积累**: 个人/团队的测试方法资产可移植
 4. **工具编排**: 不重新发明轮子，而是整合 visual-primitives + cu + twcu
@@ -603,6 +605,6 @@ vp status
 
 ## 结论
 
-Veripaka 的核心差异化（Test Recipe Library + Profile System）在市场上是真空地带。通过借鉴 verdict, eval-harness, mythify 的成熟机制，并专注于 **方法的管理、搜索、移植**，Veripaka 有机会成为 Agent 测试领域的 "Awesome List"——不仅仅是一个清单，而是可执行、可验证、可复用的方法库。
+veripaka 的核心差异化（Test Recipe Library + Profile System）在市场上是真空地带。通过借鉴 verdict, eval-harness, mythify 的成熟机制，并专注于 **方法的管理、搜索、移植**，veripaka 有机会成为 Agent 测试领域的 "Awesome List"——不仅仅是一个清单，而是可执行、可验证、可复用的方法库。
 
 **下一步**: 确认 Phase 1 MVP 的优先级，启动 CLI 框架开发。

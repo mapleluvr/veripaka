@@ -1,12 +1,14 @@
-# Veripaka：目标形态与设计收敛建议
+# veripaka：目标形态与设计收敛建议
 
-> **DEPRECATED — 已封存，仅供历史追溯。** 本文不再维护，不作为实现或验收依据；下文状态描述的是封存前的历史提案。当前设计以 [VERIPAKA_DESIGN.md](VERIPAKA_DESIGN.md) 为准，阶段与验收以 [IMPLEMENTATION_PHASES.md](IMPLEMENTATION_PHASES.md) 为准。保留原路径以避免历史引用失效。
+> **DEPRECATED — 已封存，仅供历史追溯。** 本文不再维护，不作为实现或验收依据；下文状态描述的是封存前的历史提案。当前采用的预期见 [state/](state/README.md)，当前工作见 [OVERVIEW](OVERVIEW.md)，实际结果见[实施记录](implementation/README.md)。保留原路径以避免历史引用失效。
+>
+> 宿主说明：下文的 Pi 优先或基于 pi-coding-agent 等表述属于历史设定。现行 veripaka 面向可加载 Skill 和调用脚本的 Agent，Pi 仅为接入示例。
 
 日期：2026-09-29  
 状态：设计建议，不是已实现功能，也不是已批准规格。  
 输入：`docs/Draft.txt`、`.temp/research-0928/REPORT.md` 及其原始 README、`docs/DESIGN_PROPOSAL.md`、`.claudes_proposal/DESIGN_V2.md`。
 
-> 核心建议：Veripaka 应成为 **pi 优先、项目本地的验证方法工作台**。它把“这个项目应该怎样验证”保存为可发现、可绑定、可执行或可遵循、可审查的 Recipe，并让一次实际验证留下与方法版本相连的证据。
+> 核心建议：veripaka 应成为 **pi 优先、项目本地的验证方法工作台**。它把“这个项目应该怎样验证”保存为可发现、可绑定、可执行或可遵循、可审查的 Recipe，并让一次实际验证留下与方法版本相连的证据。
 >
 > 不是再做一个通用测试 runner，不是把所有方法塞进一份 Skill，也不是先建设完整 QA 平台。
 
@@ -22,7 +24,7 @@
 
 原始材料还要求收窄其几个结论：
 
-- `oh-my-agent` 已有 Frontend、Backend 等 presets，`verdict` 已有项目 QA profile。它们不等同于 Veripaka 的方法选择 Profile，但“没有 Profile 系统”这个宽泛说法不成立。
+- `oh-my-agent` 已有 Frontend、Backend 等 presets，`verdict` 已有项目 QA profile。它们不等同于 veripaka 的方法选择 Profile，但“没有 Profile 系统”这个宽泛说法不成立。
 - Skills、test-design catalog、项目 protocol 已经在保存某种方法知识。“别人只保存结果、不保存方法”过于绝对。更准确的机会是：**把方法知识、项目绑定和运行反馈做成同一个可管理闭环**。
 - `eval-harness` README 明确说共享预算账本尚未交付，现有预算限制是 per-process。不能把它当成已经解决跨运行预算控制的基础设施。
 - `mythify` 明确说自己的小样本结果没有证明任务成功率或速度提升。`agent-charter` 的 IFEval 结果说明特定可验证指令能受益，不证明软件缺陷检出率同样提升。
@@ -202,7 +204,7 @@ Draft 提出的不是一般的“提高代码质量”，而是三个具体任�
 
 - **不是 test case 的别名。** 一个 Recipe 可产生多个 case，也可指向现有测试集合。
 - **不是 test runner。** runner 负责执行；Recipe 解释为什么运行它、怎样绑定以及结果能说明什么。
-- **不是一般 Skill。** Skill 教 Agent 如何操作 Veripaka；Recipe 是可被选择的领域方法内容。
+- **不是一般 Skill。** Skill 教 Agent 如何操作 veripaka；Recipe 是可被选择的领域方法内容。
 - **不是 requirements 的替代品。** Recipe 引用预期行为来源；缺少来源时保留待决问题，而不是根据当前实现反推正确答案。
 - **不是单一命令的包装。** 单命令是允许的退化形式，但不是语义上限。
 
@@ -776,7 +778,7 @@ pi 的 Skill / 轻薄扩展
   ├── 消费局部执行包，调用已有工具
   └── 把结构化反馈交回开发过程
                  ↓
-Veripaka Core + CLI
+veripaka Core + CLI
   ├── 文档格式、校验、导入、查找
   ├── 项目绑定、计划快照与能力检查
   ├── 有界进程生命周期和证据记录
@@ -803,7 +805,7 @@ Draft 明确基于 pi，所以 pi 集成应在第一阶段证明，而不是留�
 
 但也不需要全能 executor。推荐边界是：
 
-> **Veripaka 管执行合同和收据，不重做底层测试能力。**
+> **veripaka 管执行合同和收据，不重做底层测试能力。**
 
 它拥有：固定 plan、preflight、spawn/cancel/timeout、收集结果、关联证据和状态。
 
@@ -929,7 +931,7 @@ Worktree 只隔离工作树文件，不隔离桌面、端口、数据库、网�
 
 仅依据 Draft 和调研里的定位，不假设未核验的命令存在。
 
-| 工具 | 建议职责 | Veripaka 不该做的推断 |
+| 工具 | 建议职责 | veripaka 不该做的推断 |
 |---|---|---|
 | visual-primitives | 提供已实现的图像观察、标注、测量等局部能力 | 不因为名字就假设有 `vp compare` 或 similarity score |
 | cu | Windows GUI 观察与操作；按实际 CLI/证据协议接入 | 不凭空设计 `cu execute`；不假设同时操作多个窗口就隔离 |
@@ -1035,7 +1037,7 @@ N × (B - R) > A + M
 
 只有这个不等式开始成立，且质量没有退化，“写一次用多次”才在这个场景经济。某些只出现一次的探索任务，不值得完整资产化。
 
-### 16.4 Veripaka 自身必须有的反例测试
+### 16.4 veripaka 自身必须有的反例测试
 
 这些比尽早增加十个内置模板更重要：
 

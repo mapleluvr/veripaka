@@ -1,4 +1,7 @@
-Project : Veripaka
+Historical brief. The pi-coding-agent premise below records the original host choice, not a requirement of the current product. veripaka is agent-neutral; see ../README.md for current usage.
+
+Project : veripaka
+
 ---
 a.k.a. pi rev(iew)
 paka stands for 'baka', veri for 'verify'
