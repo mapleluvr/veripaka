@@ -1,10 +1,12 @@
 # veripaka 软件体验活动设计
 
-> **DEPRECATED — 历史设计，原路径保留。** 当前采用的用途、行为、接口和条件由 [state/](state/README.md)承接，当前工作见 [OVERVIEW](OVERVIEW.md)。下文保存迁移前正文，按当时文档分工阅读。
+> **ARCHIVED — 历史原稿。** 原位置：`docs/VERIPAKA_DESIGN.md`（[归档前版本](https://github.com/mapleluvr/veripaka/blob/8b59d1ae2de9bc1df2c2306aa933cfbc162ccc4e/docs/VERIPAKA_DESIGN.md)）。本文的判断、采纳范围、目录树与行号按原语境阅读；相对链接已按归档位置调整。当前预期见 [state/](../../state/README.md)，变更来路见 [historic changes](../../changes/README.md)。
+
+> **DEPRECATED — 历史设计，原路径保留。** 当前采用的用途、行为、接口和条件由 [state/](../../state/README.md)承接，当前工作见 [OVERVIEW](../../OVERVIEW.md)。下文保存迁移前正文，按当时文档分工阅读。
 
 veripaka 帮助 Agent 像使用者或消费者一样接触软件，形成体验路径，实际操作并观察反馈。Agent 判断一段流程值得重复使用后，将其保存为可检查、可修改、可重复执行的白盒源码。Skill 帮助形成和维护流程，core 提供运行、文件、参照和比较设施，CLI 连接编写、执行和再次使用。过程本身有保留价值，也帮助后续理解变化与维护自动化。
 
-本文描述产品的工作方式与职责关系。[实施阶段](IMPLEMENTATION_PHASES.md)组织建设顺序，[开发与运行说明](development.md)说明具体命令和运行约定，实际结果保存在各次实施记录中。
+本文描述产品的工作方式与职责关系。[实施阶段](./IMPLEMENTATION_PHASES.md)组织建设顺序，[开发与运行说明](../../development.md)说明具体命令和运行约定，实际结果保存在各次实施记录中。
 
 ## 体验活动与参与者
 
@@ -135,7 +137,7 @@ core 管理运行生命周期、步骤与文件关联、独立参照、比较结
 
 采集、选择参照和比较具有独立寿命，比较可在另一进程中读取旧文件。观察 ID 决定跨运行对应，文件名和步骤顺序可以调整；新增、缺失、损坏、不兼容和算法失败分别报告。操作完成、记录完整、清理完成、比较结果和明确断言各自表达。
 
-已有脚本可以局部采用记录接口。新建入口、运行、检查、参照、比较和导出由 CLI 连接，包内参考提供同一套使用约定。具体命令与公开接口见[自动化说明](./automation.md)。
+已有脚本可以局部采用记录接口。新建入口、运行、检查、参照、比较和导出由 CLI 连接，包内参考提供同一套使用约定。具体命令与公开接口见[自动化说明](../../../skills/veripaka/references/automation.md)。
 
 ## 自动化、授权与实现关系
 
@@ -147,4 +149,4 @@ Skill 的正文帮助开展活动，参考在需要时提供路径建议和验�
 
 受管执行拥有独立产物、超时、取消和清理。锁记录 owner，不能仅凭锁龄抢占；效果未知时先查明资源状态。采集、导入和导出检查路径越界及链接，防止串写和无选择传播。成本记录 observed、estimated 或 unknown，缺计量不写成零。
 
-设计按实际活动发展。建设与检验的依赖见[实施阶段](IMPLEMENTATION_PHASES.md)，命令细节见[开发与运行说明](development.md)，取舍来路见 [P002](proposals/002_EXPERIENCE_INFRASTRUCTURE_REFACTOR.md)。
+设计按实际活动发展。建设与检验的依赖见[实施阶段](./IMPLEMENTATION_PHASES.md)，命令细节见[开发与运行说明](../../development.md)，取舍来路见 [P002](../proposals/002_EXPERIENCE_INFRASTRUCTURE_REFACTOR.md)。

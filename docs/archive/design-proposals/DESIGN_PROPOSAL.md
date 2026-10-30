@@ -1,6 +1,8 @@
 # veripaka 项目设计方案
 
-> **DEPRECATED — 已封存，仅供历史追溯。** 本文不再维护，不作为实现或验收依据；其中的接口、路线、时间估计与产品主张可能已被撤销。当前采用的预期见 [state/](state/README.md)，当前工作见 [OVERVIEW](OVERVIEW.md)，实际结果见[实施记录](implementation/README.md)。保留原路径以避免历史引用失效。
+> **ARCHIVED — 历史原稿。** 原位置：`docs/DESIGN_PROPOSAL.md`（[归档前版本](https://github.com/mapleluvr/veripaka/blob/8b59d1ae2de9bc1df2c2306aa933cfbc162ccc4e/docs/DESIGN_PROPOSAL.md)）。本文的判断、采纳范围、目录树与行号按原语境阅读；相对链接已按归档位置调整。当前预期见 [state/](../../state/README.md)，变更来路见 [historic changes](../../changes/README.md)。
+
+> **DEPRECATED — 已封存，仅供历史追溯。** 本文不再维护，不作为实现或验收依据；其中的接口、路线、时间估计与产品主张可能已被撤销。当前采用的预期见 [state/](../../state/README.md)，当前工作见 [OVERVIEW](../../OVERVIEW.md)，实际结果见[实施记录](../../implementation/README.md)。保留原路径以避免历史引用失效。
 >
 > 宿主说明：下文的 Pi 优先或基于 pi-coding-agent 等表述属于历史设定。现行 veripaka 面向可加载 Skill 和调用脚本的 Agent，Pi 仅为接入示例。
 

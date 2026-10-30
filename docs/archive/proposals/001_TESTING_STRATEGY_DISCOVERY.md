@@ -1,12 +1,14 @@
 # P001 · 面向真实对象的测试策略探索
 
+> **ARCHIVED — 历史原稿。** 原位置：`docs/proposals/001_TESTING_STRATEGY_DISCOVERY.md`（[归档前版本](https://github.com/mapleluvr/veripaka/blob/8b59d1ae2de9bc1df2c2306aa933cfbc162ccc4e/docs/proposals/001_TESTING_STRATEGY_DISCOVERY.md)）。本文的判断、采纳范围、目录树与行号按原语境阅读；相对链接已按归档位置调整。当前预期见 [state/](../../state/README.md)，变更来路见 [historic changes](../../changes/README.md)。
+
 日期：2026-09-30。封存：2026-10-16。
 
-状态：**DEPRECATED**。产品主线由 [P002](002_EXPERIENCE_INFRASTRUCTURE_REFACTOR.md)及其采纳后的[设计](../VERIPAKA_DESIGN.md)与[实施阶段](../IMPLEMENTATION_PHASES.md)承接。
+状态：**DEPRECATED**。产品主线由 [P002](./002_EXPERIENCE_INFRASTRUCTURE_REFACTOR.md)及其采纳后的[设计](../experience-design/VERIPAKA_DESIGN.md)与[实施阶段](../experience-design/IMPLEMENTATION_PHASES.md)承接。
 
 本提案在 2026-09-30 曾获限定范围采纳，§8 保留该次记录。下文中的产品定位、阶段编号、reviewer 安排与“当前”等措辞均属于当时语境，不作为新的实施入口。条件化策略、观察选择和迁移经验按适用范围保留在现行文档中。
 
-关系：[提案索引](./README.md) · [S1 事实记录](../implementation/S1_EVIDENCE_CHECKPOINT.md)
+关系：[提案索引](../README.md) · [S1 事实记录](../../implementation/S1_EVIDENCE_CHECKPOINT.md)
 
 ## 0. 摘要与建议
 
@@ -26,7 +28,7 @@
 
 **本轮不建议建设：**通用对象本体、七轴必填 schema、独立 best-practice registry、向量库、自动模型调度或通用测试规划引擎。
 
-依据包括本轮用户澄清、[原始 brief](../Draft.txt)、[介绍草稿](../intro_draft.txt) 和当前设计/验收。下文例子是设计推演，未在本轮运行跨领域实验或核验外部工具；不能作为广域有效性的证据。
+依据包括本轮用户澄清、[原始 brief](../inputs/Draft.txt)、[介绍草稿](../inputs/intro_draft.txt) 和当前设计/验收。下文例子是设计推演，未在本轮运行跨领域实验或核验外部工具；不能作为广域有效性的证据。
 
 ## 1. 自我反思：上一轮归纳哪里仍有问题
 
@@ -240,7 +242,7 @@ pilot 用于取舍，不直接给出一般成功率或收益承诺。是否扩�
 
 ## 8. 采纳记录 · 2026-09-30
 
-依据用户“从 proposal 出发，重新规划设计路线图”的要求，本轮已采纳下列方向并合并。用户另要求设计完成、自我反思、独立 reviewer 放行后才由父 Agent 单线实现；采纳为设计不等于功能已实现。后续独立 reviewer 已允许开始上述限定范围，见 [复审记录](../implementation/ROADMAP_REVIEW_2026-09-30.md)。
+依据用户“从 proposal 出发，重新规划设计路线图”的要求，本轮已采纳下列方向并合并。用户另要求设计完成、自我反思、独立 reviewer 放行后才由父 Agent 单线实现；采纳为设计不等于功能已实现。后续独立 reviewer 已允许开始上述限定范围，见 [复审记录](../reviews/ROADMAP_REVIEW_2026-09-30.md)。
 
 | 决定 | 承接位置 |
 | --- | --- |
@@ -253,4 +255,4 @@ pilot 用于取舍，不直接给出一般成功率或收益承诺。是否扩�
 
 未定或暂不建设：通用策略 schema、语义检索引擎、独立策略版本系统、全领域默认套件、通用宿主桥。具体参考对象、独立样例和工具适配在 S2 第一条任务的实际前提检查中确定，不从本提案的示例直接推断工具可用或方法有效。
 
-S1 仍只证明原范围内执行与冷复用。原提案中对旧 S2-1 等编号的引用保留为历史，实施以 [当前阶段](../IMPLEMENTATION_PHASES.md) 的 P001 修订为准。后续若调整已采纳设计，更新主设计/阶段并记录理由，不在这里继续发展第二套规范。
+S1 仍只证明原范围内执行与冷复用。原提案中对旧 S2-1 等编号的引用保留为历史，实施以 [当前阶段](../experience-design/IMPLEMENTATION_PHASES.md) 的 P001 修订为准。后续若调整已采纳设计，更新主设计/阶段并记录理由，不在这里继续发展第二套规范。

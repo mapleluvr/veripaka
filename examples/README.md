@@ -13,7 +13,7 @@
 
 流程是普通 JavaScript 源码，可以直接阅读、调整和重跑。浏览器控制使用 Playwright，PNG 比较使用普通模块；它们随示例交付，`veripaka/core` 提供记录、文件、参照、比较关联和清理，不注册两种 Provider。
 
-JSON、UTF-8 文本和字节比较可从 core 直接使用。图片等领域比较由脚本传入方法，或通过 CLI 的 `--method <module.mjs>` 加载。详见[自动化说明](../docs/automation.md)。
+JSON、UTF-8 文本和字节比较可从 core 直接使用。图片等领域比较由脚本传入方法，或通过 CLI 的 `--method <module.mjs>` 加载。详见[自动化说明](../skills/veripaka/references/automation.md)。
 
 ## 输出与参照
 

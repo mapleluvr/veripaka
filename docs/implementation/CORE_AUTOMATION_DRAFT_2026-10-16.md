@@ -1,6 +1,6 @@
 # 候选 core 与两条自动化流程试写记录
 
-日期：2026-10-16。本文记录在未提交工作区上的实际实现和检验；接口使用说明见[自动化开发说明](../automation.md)。此前[脚本首稿](AUTOMATION_SCRIPT_DRAFT_2026-10-16.md)按当时版本保留。
+日期：2026-10-16。本文记录在未提交工作区上的实际实现和检验；接口使用说明见[自动化开发说明](../../skills/veripaka/references/automation.md)。此前[脚本首稿](AUTOMATION_SCRIPT_DRAFT_2026-10-16.md)按当时版本保留。
 
 ## 本轮问题与实现
 

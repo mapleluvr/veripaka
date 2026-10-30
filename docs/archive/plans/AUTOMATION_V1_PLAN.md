@@ -1,6 +1,8 @@
 # veripaka 自动化首版实施计划
 
-状态：IMPLEMENTED（首版功能交付）。制定并实施于 2026-10-16，承接两轮实际脚本与 core 试写。[本轮记录](AUTOMATION_V1_2026-10-16.md)保存逐项结果、真实安装、模型试用及未复现的 HTTP 失败；长期收益和跨条件适用性继续按阶段检验。产品关系见[主设计](../VERIPAKA_DESIGN.md)，公开使用方式见[自动化说明](../automation.md)。
+> **ARCHIVED — 历史原稿。** 原位置：`docs/implementation/AUTOMATION_V1_PLAN.md`（[归档前版本](https://github.com/mapleluvr/veripaka/blob/8b59d1ae2de9bc1df2c2306aa933cfbc162ccc4e/docs/implementation/AUTOMATION_V1_PLAN.md)）。本文的判断、采纳范围、目录树与行号按原语境阅读；相对链接已按归档位置调整。当前预期见 [state/](../../state/README.md)，变更来路见 [historic changes](../../changes/README.md)。
+
+状态：IMPLEMENTED（首版功能交付）。制定并实施于 2026-10-16，承接两轮实际脚本与 core 试写。[本轮记录](../../implementation/AUTOMATION_V1_2026-10-16.md)保存逐项结果、真实安装、模型试用及未复现的 HTTP 失败；长期收益和跨条件适用性继续按阶段检验。产品关系见[主设计](../experience-design/VERIPAKA_DESIGN.md)，公开使用方式见[自动化说明](../../../skills/veripaka/references/automation.md)。
 
 ## 交付形态
 

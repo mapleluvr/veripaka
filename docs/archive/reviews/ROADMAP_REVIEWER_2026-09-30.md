@@ -1,3 +1,7 @@
+# 历史原始审查报告
+
+> **ARCHIVED — 历史原稿。** 原位置：`docs/implementation/reviews/ROADMAP_REVIEWER_2026-09-30.md`（[归档前版本](https://github.com/mapleluvr/veripaka/blob/8b59d1ae2de9bc1df2c2306aa933cfbc162ccc4e/docs/implementation/reviews/ROADMAP_REVIEWER_2026-09-30.md)）。本文的判断、采纳范围、目录树与行号按原语境阅读；相对链接已按归档位置调整。当前预期见 [state/](../../state/README.md)，变更来路见 [historic changes](../../changes/README.md)。
+
 ## Review
 
 **结论：允许父 Agent 按本路线开始 S2 的单线纵向实现。未发现需要先修改主设计、再复审才能开工的 P0/P1 阻断项。** 放行不代表 S2 验收通过，也不代表指定模型已具备图像判断能力。

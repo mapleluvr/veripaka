@@ -38,7 +38,7 @@ try {
   const dependencies = ['playwright-core', 'pngjs', 'pixelmatch'].map(name => `${name}@${manifest.devDependencies[name]}`);
   node([npm, 'install', ...(process.argv.includes('--offline') ? ['--offline'] : []), '--ignore-scripts', '--no-audit', '--no-fund', tarball, ...dependencies]);
   const installed = path.join(consumer, 'node_modules/veripaka');
-  for (const file of ['skills/veripaka/SKILL.md', 'skills/veripaka/references/automation.md', 'docs/automation.md']) {
+  for (const file of ['skills/veripaka/SKILL.md', 'skills/veripaka/references/automation.md', 'docs/state/README.md']) {
     assert.deepEqual(await readFile(path.join(installed, file)), await readFile(path.join(root, file)));
   }
   const launcher = path.join(installed, 'skills/_shared/run-veripaka.mjs');

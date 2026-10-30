@@ -4,7 +4,7 @@
 
 **后续补充：**[图像传输诊断](IMAGE_TRANSPORT_DIAGNOSIS_2026-09-30.md) 已观察到同模型通过 HTTPS 图片正确描述画面，而 data URI 输入失败。下文三次图像失败仅记录当时尝试，不能解读为模型没有多模态能力或所有图像输入均不可用；随后用户排查上游，[本地 read 恢复复验](IMAGE_READ_REVALIDATION_2026-09-30.md) 已通过；当前 PNG/JPEG 的默认 data URI 路径可用。
 
-本轮在 [设计复审 ALLOW](reviews/ROADMAP_REVIEWER_2026-09-30.md) 后由父 Agent 单线执行。没有增加通用 registry，也没有把截图接通当成阶段完成。
+本轮在 [设计复审 ALLOW](../archive/reviews/ROADMAP_REVIEWER_2026-09-30.md) 后由父 Agent 单线执行。没有增加通用 registry，也没有把截图接通当成阶段完成。
 
 ## 1. 已落地的改动
 

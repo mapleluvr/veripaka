@@ -4,6 +4,17 @@
 
 本指南中的命令接在 `node <package-directory>/dist/src/cli/main.js --project <project-directory>` 后。CLI 已加入 PATH 时也可使用 `veripaka`；加载 Skill 的宿主还可调用包内相对入口 `node <skill-directory>/../_shared/run-veripaka.mjs --project <project-directory>`。这些入口不要求使用特定 Agent。路径相对于项目解析；脚本入口和比较模块位于项目内，输入输出目录按调用参数选择。
 
+## SDK 入口
+
+```js
+import {
+  defineFlow, runFlow, runFlowFile, withRun,
+  createReference, compareCollections,
+  inspectCollection, exportCollection,
+  jsonValues, textValues, byteValues, runCommand,
+} from 'veripaka/core';
+```
+
 ## 编写和运行
 
 使用 `flow new docs/verification/flows/settings` 创建 `flow.mjs` 和说明文件。生成的初始脚本只保存输入；将它替换为真实操作，说明起始条件、依赖、允许的副作用和清理方式。普通 probe 或 test script 可以只使用下述部分接口，无须整体迁移。

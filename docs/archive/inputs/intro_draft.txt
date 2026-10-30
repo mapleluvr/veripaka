@@ -1,3 +1,7 @@
+ARCHIVED — 历史原稿，2026-10-30 归档。
+原位置：docs/intro_draft.txt；原文中的路径、目录与措辞按原版本阅读。
+当前预期：docs/state/；变更来路：docs/changes/；归档索引：docs/archive/README.md。
+
 Introducing veripaka
 Experience the software. Keep the process. Make change visible.
 

@@ -1,6 +1,8 @@
 # veripaka 目标形态与骨架建议
 
-> **DEPRECATED — 已封存，仅供历史追溯。** 本文不再维护，不作为实现或验收依据；下文状态描述的是封存前的历史提案。当前采用的预期见 [state/](state/README.md)，当前工作见 [OVERVIEW](OVERVIEW.md)，实际结果见[实施记录](implementation/README.md)。保留原路径以避免历史引用失效。
+> **ARCHIVED — 历史原稿。** 原位置：`docs/veripaka-target-shape.md`（[归档前版本](https://github.com/mapleluvr/veripaka/blob/8b59d1ae2de9bc1df2c2306aa933cfbc162ccc4e/docs/veripaka-target-shape.md)）。本文的判断、采纳范围、目录树与行号按原语境阅读；相对链接已按归档位置调整。当前预期见 [state/](../../state/README.md)，变更来路见 [historic changes](../../changes/README.md)。
+
+> **DEPRECATED — 已封存，仅供历史追溯。** 本文不再维护，不作为实现或验收依据；下文状态描述的是封存前的历史提案。当前采用的预期见 [state/](../../state/README.md)，当前工作见 [OVERVIEW](../../OVERVIEW.md)，实际结果见[实施记录](../../implementation/README.md)。保留原路径以避免历史引用失效。
 >
 > 宿主说明：下文的 Pi 优先或基于 pi-coding-agent 等表述属于历史设定。现行 veripaka 面向可加载 Skill 和调用脚本的 Agent，Pi 仅为接入示例。
 
@@ -679,7 +681,7 @@ Recipe 可能带脚本，本质上可执行项目代码；结构校验不是沙�
 
 ## 16. 材料索引与使用说明
 
-- [Draft](Draft.txt)：产品方向的一手输入。
+- [Draft](../inputs/Draft.txt)：产品方向的一手输入。
 - 本地研究报告 `.temp/research-0928/REPORT.md`（仓库根目录下的原工作材料，不随 Git 分发）：竞争形态与问题清单；绝对化结论按 §3 修正。
 - raw：`ArtJack__verdict.md`、`hannsxpeter__mythify.md`、`Kaiji-Z__stop-manual-testing.md`、`nano-step__eval-harness.md`、`NikaLuna365__parallax.md`：应用/证据/持续化机制线索。
 - raw：`DanielMendesSensei__Agent-Verification-Skills.md`、`amElnagdy__guard-skills.md`、`zhenthebuilder__agent-charter.md`：方法资格、写作与机械检查边界。

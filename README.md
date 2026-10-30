@@ -80,7 +80,7 @@ node node_modules/veripaka/dist/src/cli/main.js flow new docs/verification/flows
 
 脚本通过 `veripaka/core` 保存步骤与输出，循环、分支、等待和工具调用都在源码中。已有 probe 或 test script 可以只采用需要的记录接口。采集与比较可以分开执行：保存好截图后，换一种算法重新比较，无需再次操作软件。
 
-API、命令和文件约定见[自动化说明](docs/automation.md)，其他安装方式见[构建与安装指南](docs/development.md#本地打包与安装)。
+API、命令和文件约定见[自动化说明](./skills/veripaka/references/automation.md)，其他安装方式见[构建与安装指南](docs/development.md#本地打包与安装)。
 
 ## 使用例
 
@@ -115,6 +115,6 @@ GUI 操作也可以通过 [PWCU](https://github.com/mapleluvr/pwcu) 包装为命
 - `skills/`：Agent 指导、参考和 launcher。
 - `examples/`：HTTP、浏览器及明确验证的[运行示例](examples/README.md)。
 - `tests/`、`scripts/`：回归与[安装检查](scripts/README.md)。
-- `docs/`：[工作入口](docs/OVERVIEW.md)、[当前预期](docs/state/README.md)、使用说明和实施记录；后续变更使用源码仓库中的 `openspec/`。
+- `docs/`：[工作入口](docs/OVERVIEW.md)、[当前预期](docs/state/README.md)、使用说明、[历史变更](docs/changes/README.md)和实施记录；后续变更使用源码仓库中的 `openspec/`。
 
 参与开发可运行 `npm run typecheck` 和 `npm test`；构建、打包及检查约定见[开发说明](docs/development.md)。

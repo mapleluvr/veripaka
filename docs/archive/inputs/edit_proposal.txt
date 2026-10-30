@@ -1,3 +1,7 @@
+ARCHIVED — 历史原稿，2026-10-30 归档。
+原位置：docs/edit_proposal.txt；原文中的路径、目录与措辞按原版本阅读。
+当前预期：docs/state/；变更来路：docs/changes/；归档索引：docs/archive/README.md。
+
 DEPRECATED — 已封存，仅供历史追溯。
 本文不再维护，不作为实现或验收依据。下文建议已由组合设计取舍。
 当前采用的预期：docs/state/；工作入口：docs/OVERVIEW.md；实际记录：docs/implementation/。

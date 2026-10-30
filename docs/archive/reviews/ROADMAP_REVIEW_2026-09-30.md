@@ -1,5 +1,7 @@
 # P001 路线重规划 · 自检与复审记录
 
+> **ARCHIVED — 历史原稿。** 原位置：`docs/implementation/ROADMAP_REVIEW_2026-09-30.md`（[归档前版本](https://github.com/mapleluvr/veripaka/blob/8b59d1ae2de9bc1df2c2306aa933cfbc162ccc4e/docs/implementation/ROADMAP_REVIEW_2026-09-30.md)）。本文的判断、采纳范围、目录树与行号按原语境阅读；相对链接已按归档位置调整。当前预期见 [state/](../../state/README.md)，变更来路见 [historic changes](../../changes/README.md)。
+
 日期：2026-09-30  
 状态：**独立 reviewer 已明确 ALLOW；父 Agent 开始获准范围的 S2 单线实现，S2 尚未验收。**
 
@@ -7,7 +9,7 @@
 
 用户要求从 P001 重新规划设计路线，并在设计完成后先反思、再由 reviewer subagent 复审；明确放行后由父 Agent 单线实现。
 
-当前规范是 [组合设计](../VERIPAKA_DESIGN.md) 与 [阶段路线](../IMPLEMENTATION_PHASES.md)。[P001](../proposals/001_TESTING_STRATEGY_DISCOVERY.md) 仅保留提案依据和限定采纳记录。本轮没有修改 S1 历史结果或将未来功能标为已实现。
+当前规范是 [组合设计](../experience-design/VERIPAKA_DESIGN.md) 与 [阶段路线](../experience-design/IMPLEMENTATION_PHASES.md)。[P001](../proposals/001_TESTING_STRATEGY_DISCOVERY.md) 仅保留提案依据和限定采纳记录。本轮没有修改 S1 历史结果或将未来功能标为已实现。
 
 ## 父 Agent 的反思与修正
 
@@ -47,7 +49,7 @@ reviewer 应先独立检查当前设计/路线与现有代码约束，再参考�
 
 ## 复审结果与采纳
 
-原始报告：[ROADMAP_REVIEWER_2026-09-30.md](reviews/ROADMAP_REVIEWER_2026-09-30.md)。运行 ID：`962cf230-4d19-41fd-a127-1a843b07feac`；最终判断：`Implementation verdict: ALLOW`。没有 P0/P1 设计阻断，不需先修改主设计再复审才开工。
+原始报告：[ROADMAP_REVIEWER_2026-09-30.md](./ROADMAP_REVIEWER_2026-09-30.md)。运行 ID：`962cf230-4d19-41fd-a127-1a843b07feac`；最终判断：`Implementation verdict: ALLOW`。没有 P0/P1 设计阻断，不需先修改主设计再复审才开工。
 
 - **P2-1 已接受并落入阶段协议：**核对后确认，只隔离方法会话不能排除父 Agent 根据留出结果调整策略正文。已增加提示/Skill/策略/评分口径冻结，以及参与修订的留出材料必须转为校准材料的规则。首轮任务记录仍需具体落实。
 - **P2-2 已接受，作为首次新 E2E 前的实现项：**核对 `scripts/pi-smoke.mjs`，确认两处旧模型值、固定冷复用提示和覆盖同 label 输出。将先用脚本消费边界回归驱动修改，保留冷复用与探索两种用途、每次尝试独立材料和待复核状态；旧 S1 档案不动。
@@ -55,4 +57,4 @@ reviewer 应先独立检查当前设计/路线与现有代码约束，再参考�
 
 放行范围仅为阶段文件描述的一个真实对象的探索纵向切片，不含通用 registry、通用宿主桥或三套工具全接入。
 
-首批实现、真实能力探测及候选方法失败记录见 [S2_START_CHECKPOINT.md](S2_START_CHECKPOINT.md)。P2-2 的脚本修改已先红后绿，并在当前 Pi 0.99.1 执行真实会话；方法与评估过程中的失败全部保留，未宣称 S2 闭合。
+首批实现、真实能力探测及候选方法失败记录见 [S2_START_CHECKPOINT.md](../../implementation/S2_START_CHECKPOINT.md)。P2-2 的脚本修改已先红后绿，并在当前 Pi 0.99.1 执行真实会话；方法与评估过程中的失败全部保留，未宣称 S2 闭合。

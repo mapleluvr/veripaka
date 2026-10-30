@@ -1,6 +1,6 @@
 # veripaka 自动化首版实现记录
 
-日期：2026-10-16。范围与批次见[实施计划](AUTOMATION_V1_PLAN.md)，公开用法见[自动化说明](../automation.md)和随 Skill 分发的[脚本指南](../../skills/veripaka/references/automation.md)。本记录描述本轮实际实现和检验，不替代跨任务体验质量或长期成本评价。
+日期：2026-10-16。范围与批次见[实施计划](../archive/plans/AUTOMATION_V1_PLAN.md)，公开用法见随 Skill 分发的[脚本指南](../../skills/veripaka/references/automation.md)。本记录描述本轮实际实现和检验，不替代跨任务体验质量或长期成本评价。
 
 ## 实现与交付
 

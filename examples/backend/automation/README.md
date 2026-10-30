@@ -100,4 +100,4 @@ node examples/backend/automation/compare.mjs --current .veripaka/activities/sett
 
 运行器保存步骤和文件关联，不自动重试操作。SIGINT、SIGTERM 传为协作取消；HTTP 请求接收取消信号，脚本清理自己创建的服务与数据。强制终止或无响应的外部工具，需要结合实际资源检查现场。
 
-服务入口摘要用于辨认文件，不冻结整个依赖树；活动记录也不产生冻结验证的通过结论。接口及资源归属见[自动化开发说明](../../../docs/automation.md)。
+服务入口摘要用于辨认文件，不冻结整个依赖树；活动记录也不产生冻结验证的通过结论。接口及资源归属见[自动化开发说明](../../../skills/veripaka/references/automation.md)。

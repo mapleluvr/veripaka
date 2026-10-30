@@ -1,5 +1,7 @@
 # P002 · veripaka Refactor Proposal
 
+> **ARCHIVED — 历史原稿。** 原位置：`docs/proposals/002_EXPERIENCE_INFRASTRUCTURE_REFACTOR.md`（[归档前版本](https://github.com/mapleluvr/veripaka/blob/8b59d1ae2de9bc1df2c2306aa933cfbc162ccc4e/docs/proposals/002_EXPERIENCE_INFRASTRUCTURE_REFACTOR.md)）。本文的判断、采纳范围、目录树与行号按原语境阅读；相对链接已按归档位置调整。当前预期见 [state/](../../state/README.md)，变更来路见 [historic changes](../../changes/README.md)。
+
 ## 为软件体验活动提供启发与基础设施
 
 veripaka 帮助 Agent 像使用者或消费者一样接触软件，形成体验路径，实际操作并观察它的表现。Skill 为活动提供启发，代码便利地连接操作和观察能力、建立参照、执行可自动化的部分，并留下过程。已有的路径、材料和方法可以参与后续工作，减少重新准备环境、组织操作和解释经历的劳动。
@@ -10,7 +12,7 @@ veripaka 帮助 Agent 像使用者或消费者一样接触软件，形成体验�
 
 日期：2026-10-16。状态：**ACCEPTED（产品定位与文档重构）**。
 
-本文保留重构提出时的目的、代码核对和工程建议。采纳内容已进入[设计](../VERIPAKA_DESIGN.md)、[实施阶段](../IMPLEMENTATION_PHASES.md)及 Skill，范围见末尾采纳记录。正文中的代码状态按 `6cd73cb` 的核对条件理解，产品工作方式以采纳后的文档为准。
+本文保留重构提出时的目的、代码核对和工程建议。采纳内容已进入[设计](../experience-design/VERIPAKA_DESIGN.md)、[实施阶段](../experience-design/IMPLEMENTATION_PHASES.md)及 Skill，范围见末尾采纳记录。正文中的代码状态按 `6cd73cb` 的核对条件理解，产品工作方式以采纳后的文档为准。
 
 ## 展开体验活动
 
@@ -54,11 +56,11 @@ Recipe 适合保存值得复用的路径或方法，连同成立条件、理由�
 
 当前代码已经实现了一条明确的 Node 断言验证路径。以下判断基于 `6cd73cb` 的源码核对；本提案没有重新运行模型或外部工具实验。
 
-在 [contracts](../../src/contracts.ts) 中，`Plan` 和 `Result` 的 kind 固定为 verification，claim 绑定命名的 Node 测试以及 expected/source，结果包含 verdict。[planning](../../src/planning/index.ts) 的 `apply` 接受 command verification，检查必需 claim 和目标映射，生成冻结计划而不执行测试。这些约束使一次验证能够明确说明检查了什么。
+在 [contracts](../../../src/contracts.ts) 中，`Plan` 和 `Result` 的 kind 固定为 verification，claim 绑定命名的 Node 测试以及 expected/source，结果包含 verdict。[planning](../../../src/planning/index.ts) 的 `apply` 接受 command verification，检查必需 claim 和目标映射，生成冻结计划而不执行测试。这些约束使一次验证能够明确说明检查了什么。
 
-[execution](../../src/execution/index.ts) 的 `run` 构造 Node-test 调用，采集原生事件，默认进入结果汇总。[evidence](../../src/evidence/index.ts) 根据冻结 checks 形成 verdict，并检查材料是否对应本次调用。取消、超时、源码漂移、旧报告替入和清理等保护，为这一执行路径提供了必要保障。
+[execution](../../../src/execution/index.ts) 的 `run` 构造 Node-test 调用，采集原生事件，默认进入结果汇总。[evidence](../../../src/evidence/index.ts) 根据冻结 checks 形成 verdict，并检查材料是否对应本次调用。取消、超时、源码漂移、旧报告替入和清理等保护，为这一执行路径提供了必要保障。
 
-方法目录和脚手架也沿着这条路径组织。[catalog](../../src/catalog/index.ts) 的初始化与新建方法引导填写 claims 和绑定，检索中的可用性提示按 command 绑定判断。Recipe schema 虽然接受 investigation、agent-guided 等值，当前 `apply` 仍会拒绝对应执行。`--capture-only` 采集的是既有验证 run 的材料；`collect` 在既有 run 中保存导入 JSON，并不接纳它作为受管可执行证据。
+方法目录和脚手架也沿着这条路径组织。[catalog](../../../src/catalog/index.ts) 的初始化与新建方法引导填写 claims 和绑定，检索中的可用性提示按 command 绑定判断。Recipe schema 虽然接受 investigation、agent-guided 等值，当前 `apply` 仍会拒绝对应执行。`--capture-only` 采集的是既有验证 run 的材料；`collect` 在既有 run 中保存导入 JSON，并不接纳它作为受管可执行证据。
 
 这些实现能够支持明确断言，却不能直接承载尚无业务判据的操作和比较活动。若所有能力继续经由必需 claims、冻结 verification 和最终 verdict 才能进入系统，体验过程便会被既有验证结构限制。重构应让操作、观察、留存和比较取得各自可用的入口，同时保持明确验证的含义。
 
@@ -68,7 +70,7 @@ Recipe 适合保存值得复用的路径或方法，连同成立条件、理由�
 
 这部分工程直接参与产品价值。浏览器能够连接、动作能够发生、反馈能够取得并进入过程记录，才为 Skill 的启发提供了实际条件。接通一种能力后，再把它放回活动中检验，观察是否仍需人工补齐入口、采集或回看步骤。
 
-浏览器会话、共享桌面和独立进程具有不同约束。[files](../../src/files.ts) 与 [execution lock](../../src/execution/lock.ts) 已有的安全路径、原子记录和项目执行锁可以按适用范围复用。共享桌面或跨项目资源需要依据实际所有权处理，不能由项目锁推定已经互斥。操作继续沿用宿主授权；涉及敏感数据或不可逆副作用时，建立相应保护。
+浏览器会话、共享桌面和独立进程具有不同约束。[files](../../../src/files.ts) 与 [execution lock](../../../src/execution/lock.ts) 已有的安全路径、原子记录和项目执行锁可以按适用范围复用。共享桌面或跨项目资源需要依据实际所有权处理，不能由项目锁推定已经互斥。操作继续沿用宿主授权；涉及敏感数据或不可逆副作用时，建立相应保护。
 
 ### 连接路径、材料与比较
 
@@ -91,9 +93,9 @@ Recipe 适合保存值得复用的路径或方法，连同成立条件、理由�
 - `skills/veripaka/SKILL.md` 围绕触发后的实际工作提供启发和可用入口。策略参考保留观察层、状态和控制条件等知识，帮助展开及调整路径；已有验证指南继续支持需要断言的活动。
 - `docs/IMPLEMENTATION_PHASES.md` 重排尚未验收的后续工作，以一次实际活动连接设施建设和检验。`docs/intro_draft.txt`、示例及阅读索引同步采用对应定位，标明当前能力和使用条件。
 
-[S1 记录](../implementation/S1_EVIDENCE_CHECKPOINT.md)保存已有执行与冷复用的限定事实，[S2 记录](../implementation/S2_START_CHECKPOINT.md)保存已经发生的能力探测、候选方法和校准。图像检查器的校准仍有用途，但应按它实际检验的能力理解，不替代完整体验活动。历史结果保持原状。
+[S1 记录](../../implementation/S1_EVIDENCE_CHECKPOINT.md)保存已有执行与冷复用的限定事实，[S2 记录](../../implementation/S2_START_CHECKPOINT.md)保存已经发生的能力探测、候选方法和校准。图像检查器的校准仍有用途，但应按它实际检验的能力理解，不替代完整体验活动。历史结果保持原状。
 
-提案接受后，将接受范围合并到主设计和阶段文件，提案保留取舍依据。[P001](001_TESTING_STRATEGY_DISCOVERY.md)中的条件化策略、适用性判断与迁移经验可以继续使用；被取代的设计按项目约定原地标记 DEPRECATED，保留引用。
+提案接受后，将接受范围合并到主设计和阶段文件，提案保留取舍依据。[P001](./001_TESTING_STRATEGY_DISCOVERY.md)中的条件化策略、适用性判断与迁移经验可以继续使用；被取代的设计按项目约定原地标记 DEPRECATED，保留引用。
 
 ## 用实际活动检验重构
 

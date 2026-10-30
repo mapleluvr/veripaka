@@ -67,7 +67,7 @@ PWCU session 是执行上下文，可以供多次操作使用；veripaka 的一�
 
 ## 相关说明
 
-- [veripaka 自动化接口与示例](./automation.md)
+- [veripaka 自动化接口与示例](../skills/veripaka/references/automation.md)
 - [PWCU 产品说明](https://github.com/mapleluvr/pwcu/blob/main/docs/product_requirement_doc.md)
 - [PWCU 内核与结果合同](https://github.com/mapleluvr/pwcu/blob/main/docs/tmp/pwcu-design/03-kernel.md)
 - [PWCU 扩展与资源合同](https://github.com/mapleluvr/pwcu/blob/main/docs/tmp/pwcu-design/04-extensions.md)
