@@ -1,7 +1,7 @@
 import { mkdir, readFile, realpath, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { z } from 'zod';
-import { digest, requireUnique, safePath } from '../files.js';
+import { digest, requireUnique, safePath } from './files.js';
 import { jsonBytes, requireFilename } from './values.js';
 import type { Artifact, ArtifactHandle } from './types.js';
 

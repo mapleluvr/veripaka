@@ -1,6 +1,6 @@
 import { access, mkdir, rm, writeFile, readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { digest, requireUnique, safePath } from '../files.js';
+import { digest, requireUnique, safePath } from './files.js';
 import { checkedArtifact, loadCollection, requireSeparate, type Collection } from './collections.js';
 import { errorMessage, jsonBytes } from './values.js';
 

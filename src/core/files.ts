@@ -1,16 +1,11 @@
 import { createHash, randomUUID } from 'node:crypto';
-import { lstat, mkdir, readFile, realpath, rename, writeFile, readdir, rm } from 'node:fs/promises';
+import { lstat, mkdir, readFile, realpath, rename, writeFile, rm } from 'node:fs/promises';
 import path from 'node:path';
 
 export class VError extends Error {
   constructor(public code: string, message: string, public exitCode = 2, public details?: unknown) { super(message); }
 }
 export const digest = (data: string | Uint8Array): string => createHash('sha256').update(data).digest('hex');
-export const fileDigest = async (file: string): Promise<string> => digest(await readFile(file));
-export const slash = (p: string): string => p.replaceAll('\\', '/');
-export async function exists(file: string): Promise<boolean> {
-  try { await lstat(file); return true; } catch (error) { if ((error as NodeJS.ErrnoException).code === 'ENOENT') return false; throw error; }
-}
 export async function safePath(root: string, relative: string, requireExisting = true): Promise<string> {
   if (!relative || path.isAbsolute(relative) || /^[a-z]:/i.test(relative) || relative.split(/[\\/]/).some(p => !p || p === '.' || p === '..' || p.includes(':'))) {
     throw new VError('UNSAFE_PATH', `Unsafe relative path: ${relative}`);
@@ -41,25 +36,6 @@ export async function atomicJson(file: string, data: unknown): Promise<void> {
   } finally { await rm(temporary, { force: true }); }
 }
 export async function readJson(file: string): Promise<unknown> { return JSON.parse(await readFile(file, 'utf8')); }
-export async function writeSealed(file: string, data: unknown): Promise<void> {
-  await atomicJson(file, data);
-  await writeFile(`${file}.sha256`, `${await fileDigest(file)}\n`, { flag: 'wx' });
-}
-export async function readSealed<T>(file: string): Promise<T> {
-  const bytes = await readFile(file);
-  const expected = (await readFile(`${file}.sha256`, 'utf8')).trim();
-  if (digest(bytes) !== expected) throw new VError('INTEGRITY_MISMATCH', `Changed record: ${path.basename(file)}`, 3);
-  return JSON.parse(bytes.toString('utf8')) as T;
-}
-export async function walk(root: string, relative: string): Promise<string[]> {
-  const target = await safePath(root, relative);
-  const stat = await lstat(target);
-  if (stat.isFile()) return [slash(relative)];
-  if (!stat.isDirectory()) throw new VError('UNSUPPORTED_FILE', `Not a regular file or directory: ${relative}`);
-  const files: string[] = [];
-  for (const name of (await readdir(target)).sort()) files.push(...await walk(root, `${slash(relative)}/${name}`));
-  return files;
-}
 export function requireUnique(values: string[], label: string): void {
   if (new Set(values).size !== values.length) throw new VError('DUPLICATE_ID', `Duplicate ${label}`);
 }

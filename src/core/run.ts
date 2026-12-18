@@ -2,7 +2,7 @@ import { AsyncLocalStorage } from 'node:async_hooks';
 import { randomUUID } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { atomicJson, digest, safePath } from '../files.js';
+import { atomicJson, digest, safePath } from './files.js';
 import { errorMessage, jsonBytes, jsonSnapshot, requireFilename } from './values.js';
 import type { Artifact, FileOptions, RunContext, RunOptions, RunRecord, StepRecord } from './types.js';
 export { errorMessage, jsonBytes } from './values.js';

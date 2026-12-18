@@ -1,7 +1,7 @@
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { randomUUID } from 'node:crypto';
-import { readJson, safePath, VError } from '../files.js';
+import { readJson, safePath, VError } from '../core/files.js';
 import { newFlow, runFlowFile } from '../core/flow.js';
 import { createReference } from '../core/collections.js';
 import { compareCollections } from '../core/compare.js';
