@@ -33,7 +33,6 @@
     "examples/browser",
     "docs",
     "assets/logo/veripaka-title.png",
-    "!docs/implementation/evidence",
     "!docs/.temp",
     "README.md",
     "!examples/backend/.veripaka",

@@ -2,7 +2,7 @@ import { mkdir, readFile, realpath, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { randomUUID } from 'node:crypto';
-import { digest } from '../files.js';
+import { digest } from './files.js';
 import { withRun } from './run.js';
 import { jsonSnapshot } from './values.js';
 import type { RunContext, RunRecord } from './types.js';

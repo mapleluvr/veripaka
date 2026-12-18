@@ -1,7 +1,7 @@
 import path from 'node:path';
 import { checkedArtifact, loadCollection, requireSeparate } from './collections.js';
 import { errorMessage, withRun } from './run.js';
-import { requireUnique } from '../files.js';
+import { requireUnique } from './files.js';
 import { comparisonMethod } from './methods.js';
 import { jsonSnapshot } from './values.js';
 import type { ComparisonMethod, ComparisonObservation, ComparisonResult } from './types.js';
